@@ -28,7 +28,7 @@ export function CodeBlockDemo() {
 `;
 
   return (
-    <div className="max-w-xl mx-auto w-full">
+    <div className="h-full w-full">
       <CodeBlock
         language="jsx"
         filename="DummyComponent.jsx"

@@ -11,15 +11,15 @@ import Footer from "./footer/footer";
 export function LandingPage() {
   return (
     <>
-      <div className="w-screen mx-auto rounded-md h-[40rem] overflow-hidden">
+      <div className="w-full rounded-md h-[40rem] overflow-hidden">
         <Vortex
           backgroundColor="black"
-          className="flex flex-col items-center justify-center px-2 md:px-10 py-4 w-full h-full"
+          className="flex flex-col items-center justify-center px-5 md:px-10 py-4 w-full h-full"
         >
-          <h2 className="text-white text-2xl md:text-6xl font-bold text-center">
+          <h2 className="text-white text-3xl sm:text-4xl lg:text-6xl font-bold text-center">
             Code, learn, innovate, repeat!
           </h2>
-          <p className="text-white text-sm md:text-2xl max-w-xl mt-6 text-center">
+          <p className="text-white text-base lg:text-2xl max-w-xl mt-6 text-center">
             Every great software starts as an idea. Keep coding, learning, and
             building—the world runs on your solutions.
           </p>
@@ -29,9 +29,9 @@ export function LandingPage() {
         </Vortex>
       </div>
 
-      <div className="projects lg:mt-36" id="projects">
+      <div className="projects scroll-mt-16 lg:mt-16" id="projects">
         <LampDemo />
-        <div className="flex flex-col lg:flex-row justify-center mx-2 lg:space-x-8">
+        <div className="mx-auto grid max-w-[67rem] grid-cols-1 gap-4 px-5 md:grid-cols-2 md:px-10 lg:gap-8">
           <CardsSection
             img="/PMC.png"
             heading="PrintMyCase.com"

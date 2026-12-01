@@ -4,6 +4,7 @@ import React from "react";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import {
   IconBoxAlignRightFilled,
+  IconBrandReact,
   IconClipboardCopy,
   IconFileBroken,
   IconSignature,
@@ -16,11 +17,11 @@ import { Globe } from "./globe";
 export function BentoGridThirdDemo() {
   return (
     <>
-      <section id="service">
-        <h1 className="text-4xl md:text-7xl font-bold text-center mt-10 mb-10 bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50">
+      <section id="service" className="mx-auto max-w-7xl scroll-mt-24 px-5 md:px-10">
+        <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-center mt-10 mb-8 pb-2 md:pb-4 bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50">
           Technologies I know
         </h1>
-        <BentoGrid className="max-w-7xl mx-5 md:mx-28 md:auto-rows-[20rem]">
+        <BentoGrid className="grid-flow-dense md:auto-rows-[minmax(20rem,auto)] md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <BentoGridItem
               key={i}
@@ -37,110 +38,60 @@ export function BentoGridThirdDemo() {
   );
 }
 
-const SkeletonOne = () => {
+const TechList = ({ heading, items }: { heading: string; items: string[] }) => {
   return (
-    <>
-      <section className="p-1">
-        <h1 className=" font-bold text-center bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50 text-lg">
-          Part 1
-        </h1>
-        <ul className="Flex flex-col items-start text-neutral-400 text-sm space-y-1">
-          <span className="text-base my-1"> Technologies:</span>
-          <li>
-            <span className="px-1">&#x2022;</span>HTML, CSS, JS
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>React, Redux, Zustand
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Typescript
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Python, c++, JAVA - basics
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>MongoDB, PostgresQL, MySql
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Zod for input validation
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Mono Repo , Turbo Repo
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Docker
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Cloudflare Workers
-          </li>
-        </ul>
-      </section>
-    </>
-  );
-};
-const SkeletonTwo = () => {
-  return (
-    <>
-      <section className="p-1">
-        <h1 className=" font-bold text-center bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50 text-lg">
-          Part 2
-        </h1>
-        <ul className="Flex flex-col items-start text-neutral-400 text-sm space-y-1">
-          <span className="text-base my-1"> Technologies:</span>
-          <li>
-            <span className="px-1">&#x2022;</span>Next JS
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Tailwind CSS, Bootstrap
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>UI -
-            Aceternity,ShadCN,Flowbite
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Websockets
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Redis, Pubsubs, CI/CD
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Open API
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Web RTC, GRPC
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>kubernetes, Kafka
-          </li>
-          <li>
-            {" "}
-            <span className="px-1">&#x2022;</span>Zapier
-          </li>
-        </ul>
-      </section>
-    </>
+    <section className="p-1">
+      <h1 className="font-bold text-center bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50 text-lg">
+        {heading}
+      </h1>
+      <p className="my-1 text-base text-neutral-400">Technologies:</p>
+      <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-400">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </section>
   );
 };
 
+const SkeletonOne = () => (
+  <TechList
+    heading="Part 1"
+    items={[
+      "HTML, CSS, JS",
+      "React, Redux, Zustand",
+      "Typescript",
+      "Python, c++, JAVA - basics",
+      "MongoDB, PostgresQL, MySql",
+      "Zod for input validation",
+      "Mono Repo, Turbo Repo",
+      "Docker",
+      "Cloudflare Workers",
+    ]}
+  />
+);
+
+const SkeletonTwo = () => (
+  <TechList
+    heading="Part 2"
+    items={[
+      "Next JS",
+      "Tailwind CSS, Bootstrap",
+      "UI - Aceternity, ShadCN, Flowbite",
+      "Websockets",
+      "Redis, Pubsubs, CI/CD",
+      "Open API",
+      "Web RTC, GRPC",
+      "kubernetes, Kafka",
+      "Zapier",
+    ]}
+  />
+);
+
 const SkeletonThree = () => {
   return (
-    <div className="h-32 md:h-60  flex flex-col items-center relative bg-transparent dark:bg-transparent ">
-      <Globe className="absolute  " />
+    <div className="flex min-h-[12rem] flex-1 items-center justify-center bg-transparent dark:bg-transparent ">
+      <Globe />
     </div>
   );
 };
@@ -148,7 +99,7 @@ const SkeletonThree = () => {
 const SkeletonFour = () => {
   const first = {
     initial: {
-      x: 20,
+      x: 8,
       rotate: -5,
     },
     hover: {
@@ -158,7 +109,7 @@ const SkeletonFour = () => {
   };
   const second = {
     initial: {
-      x: -20,
+      x: -8,
       rotate: 5,
     },
     hover: {
@@ -175,52 +126,46 @@ const SkeletonFour = () => {
     >
       <motion.div
         variants={first}
-        className="h-full w-1/3 rounded-2xl p-4 bg-black border-white/[0.1] border  flex flex-col items-center justify-center"
+        className="w-1/3 min-w-0 rounded-2xl p-1.5 sm:p-4 bg-black border-white/[0.1] border  flex flex-col items-center justify-center"
       >
         <img
           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzkRhv626uQIvdYA4chtARycRIOP_aV1-2kNlFfy3KMnPOt74dmkxsRhEgTAujj9k7vYo&usqp=CAU"
           alt="avatar"
           height="100"
           width="100"
-          className="rounded-full h-10 w-10"
+          className="rounded-full h-10 w-10 shrink-0 object-cover"
         />
-        <p className="sm:text-sm text-xs text-center font-semibold text-neutral-400 mt-4">
+        <p className="sm:text-sm text-[10px] leading-tight sm:leading-5 text-center font-semibold text-neutral-400 mt-4">
           The only relationship drama you need
         </p>
-        <p className="border border-red-500 bg-red-900/20 text-red-600 text-xs rounded-full px-2 py-0.5 mt-4">
+        <p className="border border-red-500 bg-red-900/20 text-red-600 text-[10px] sm:text-xs rounded-full px-1 sm:px-2 py-0.5 mt-4">
           PostgreSQL
         </p>
       </motion.div>
-      <motion.div className="h-full relative z-20 w-1/3 border rounded-2xl  p-4 bg-black border-white/[0.1]  flex flex-col items-center justify-center">
+      <motion.div className="relative z-20 w-1/3 min-w-0 border rounded-2xl p-1.5 sm:p-4 bg-black border-white/[0.1]  flex flex-col items-center justify-center">
         <img
           src="https://www.drupal.org/files/project-images/screenshot_361.png"
           alt="avatar"
           height="100"
           width="100"
-          className="rounded-full h-10 w-10"
+          className="rounded-full h-10 w-10 shrink-0 object-cover"
         />
-        <p className="sm:text-sm text-xs text-center font-semibold text-neutral-400 mt-4">
+        <p className="sm:text-sm text-[10px] leading-tight sm:leading-5 text-center font-semibold text-neutral-400 mt-4">
           Because writing CSS should be breezy
         </p>
-        <p className="border border-green-500 bg-green-900/20 text-green-600 text-xs rounded-full px-2 py-0.5 mt-4">
+        <p className="border border-green-500 bg-green-900/20 text-green-600 text-[10px] sm:text-xs rounded-full px-1 sm:px-2 py-0.5 mt-4">
           Tailwind
         </p>
       </motion.div>
       <motion.div
         variants={second}
-        className="h-full w-1/3 rounded-2xl p-4 bg-black border-white/[0.1] border flex flex-col items-center justify-center"
+        className="w-1/3 min-w-0 rounded-2xl p-1.5 sm:p-4 bg-black border-white/[0.1] border flex flex-col items-center justify-center"
       >
-        <img
-          src="https://static-00.iconduck.com/assets.00/react-icon-512x512-u6e60ayf.png"
-          alt="avatar"
-          height="100"
-          width="100"
-          className="rounded-full h-10 w-10"
-        />
-        <p className="sm:text-sm text-xs text-center font-semibold text-neutral-400 mt-4">
+        <IconBrandReact className="h-10 w-10 shrink-0 text-cyan-400" />
+        <p className="sm:text-sm text-[10px] leading-tight sm:leading-5 text-center font-semibold text-neutral-400 mt-4">
           Re-rendering made dramatic
         </p>
-        <p className="border border-orange-500 bg-orange-900/20 text-orange-600 text-xs rounded-full px-2 py-0.5 mt-4">
+        <p className="border border-orange-500 bg-orange-900/20 text-orange-600 text-[10px] sm:text-xs rounded-full px-1 sm:px-2 py-0.5 mt-4">
           React
         </p>
       </motion.div>
@@ -269,7 +214,7 @@ const SkeletonFive = () => {
           alt="avatar"
           height="100"
           width="100"
-          className="rounded-full h-10 w-10"
+          className="rounded-full h-10 w-10 shrink-0 object-cover"
         />
         <p className="text-xs text-neutral-400">
           What’s your tech stack, and what technologies have you been working

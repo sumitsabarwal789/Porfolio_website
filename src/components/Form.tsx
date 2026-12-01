@@ -71,11 +71,11 @@ export function SignupFormDemo() {
   }, [status]);
 
   return (
-    <div className="shadow-input mx-auto w-full min-w-[22rem] md:min-w-[28rem] bg-black p-4 rounded-2xl md:p-8 dark:bg-black">
+    <div className="shadow-input mx-auto w-full bg-black p-4 rounded-2xl md:p-8 dark:bg-black">
       <h2 className="text-xl font-bold text-neutral-400">Want to hire me</h2>
       <form className="my-2" onSubmit={handleSubmit}>
-        <div className="mb-4 flex flex-col space-y-2 md:space-y-0">
-          <LabelInputContainer className="mb-4 space-y-3">
+        <div className="mb-6 mt-4 flex flex-col gap-5">
+          <LabelInputContainer>
             <Label htmlFor="name">Your Name</Label>
             <Input
               id="name"
@@ -86,7 +86,7 @@ export function SignupFormDemo() {
               required
             />
           </LabelInputContainer>
-          <LabelInputContainer className="mb-4 space-y-">
+          <LabelInputContainer>
             <Label htmlFor="email">Email Address</Label>
             <Input
               id="email"
@@ -97,7 +97,7 @@ export function SignupFormDemo() {
               required
             />
           </LabelInputContainer>
-          <LabelInputContainer className="mb-4 space-y-3 pt-4">
+          <LabelInputContainer>
             <Label htmlFor="message">Your Message</Label>
             <Input
               id="message"
@@ -110,7 +110,7 @@ export function SignupFormDemo() {
         </div>
 
         <button
-          className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-lg dark:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="group/btn relative flex h-10 w-full items-center justify-center rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-lg dark:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed"
           type="submit"
           disabled={
             !formData.name || !formData.email || !formData.message || isLoading
@@ -122,7 +122,7 @@ export function SignupFormDemo() {
 
         <div className="my-8 h-[1px] w-full bg-gradient-to-r from-transparent via-neutral-300 to-transparent dark:via-neutral-700" />
 
-        <div className="flex space-x-5 justify-center mt-4">
+        <div className="flex justify-center">
           <AnimatedTooltipPreview />
         </div>
       </form>

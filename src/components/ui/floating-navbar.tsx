@@ -21,25 +21,15 @@ export const FloatingNav = ({
   }[];
   className?: string;
 }) => {
-  const { scrollYProgress } = useScroll();
+  const { scrollY } = useScroll();
   const router = useRouter();
 
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
-  useMotionValueEvent(scrollYProgress, "change", (current) => {
-    if (typeof current === "number") {
-      let direction = current! - scrollYProgress.getPrevious()!;
-
-      if (scrollYProgress.get() < 0.05) {
-        setVisible(true);
-      } else {
-        if (direction < 0) {
-          setVisible(true);
-        } else {
-          setVisible(false);
-        }
-      }
-    }
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    // Always show near the top; otherwise only while scrolling up
+    setVisible(current < 50 || current < previous);
   });
 
   return (
@@ -57,7 +47,7 @@ export const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          "flex max-w-fit  fixed top-10 inset-x-0 mx-auto border  border-white/15 rounded-full bg-black shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-[5000] pr-2 pl-8 py-2  items-center justify-center space-x-4",
+          "flex w-max max-w-[calc(100%-2rem)] fixed top-4 sm:top-10 inset-x-0 mx-auto border  border-white/15 rounded-full bg-black shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-[5000] px-3 sm:px-4 py-2 items-center justify-center gap-1 sm:gap-4",
           className
         )}
       >
@@ -65,8 +55,9 @@ export const FloatingNav = ({
           <Link
             key={`link=${idx}`}
             href={navItem.href}
+            aria-label={navItem.name}
             className={cn(
-              "relative text-neutral-50 items-center flex space-x-1  dark:hover:text-neutral-300 hover:text-neutral-500"
+              "relative text-neutral-50 items-center flex p-2 sm:p-0  dark:hover:text-neutral-300 hover:text-neutral-500"
             )}
           >
             <span className="block sm:hidden">{navItem.icon}</span>
@@ -75,7 +66,7 @@ export const FloatingNav = ({
         ))}
         <button
           onClick={() => router.push("contact")}
-          className="bg-slate-800 no-underline group cursor-pointer relative shadow-2xl shadow-zinc-900 rounded-full p-px text-xs font-semibold leading-6  text-white inline-block"
+          className="bg-slate-800 no-underline group cursor-pointer relative shadow-2xl shadow-zinc-900 rounded-full p-px text-xs font-semibold leading-6  text-white inline-block shrink-0 whitespace-nowrap"
         >
           <span className="absolute inset-0 overflow-hidden rounded-full">
             <span
