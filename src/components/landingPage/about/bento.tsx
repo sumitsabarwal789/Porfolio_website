@@ -17,11 +17,12 @@ import { Globe } from "./globe";
 export function BentoGridThirdDemo() {
   return (
     <>
-      <section id="service" className="mx-auto max-w-7xl scroll-mt-24 px-5 md:px-10">
-        <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-center mt-10 mb-8 pb-2 md:pb-4 bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50">
+      <section id="service" className="section-container section-top scroll-mt-8">
+        <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-center pb-2 md:pb-4 bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50">
           Technologies I know
         </h1>
-        <BentoGrid className="grid-flow-dense md:auto-rows-[minmax(20rem,auto)] md:grid-cols-2 lg:grid-cols-3">
+        <div className="section-title-gap" />
+        <BentoGrid className="section-grid grid-flow-dense sm:auto-rows-[minmax(20rem,auto)] sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <BentoGridItem
               key={i}
@@ -260,7 +261,7 @@ const items = [
       </span>
     ),
     header: <SkeletonFour />,
-    className: "md:col-span-2",
+    className: "sm:col-span-2",
     icon: <IconTableColumn className="h-4 w-4 text-neutral-400" />,
   },
 

@@ -11,8 +11,8 @@ export default function Footer() {
   return (
     <>
       <footer className=" rounded-lg shadow-sm bg-black">
-        <div className="w-full mx-auto max-w-7xl px-5 py-6 md:px-10 flex flex-col md:flex-row items-center justify-center md:justify-between gap-4">
-          <div className="flex md:hidden gap-5 items-center justify-center">
+        <div className="section-container py-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+          <div className="flex sm:hidden gap-5 items-center justify-center">
             <a href="https://github.com/sumitsabarwal789?tab=repositories">
               <IconBrandGithub className="h-6 w-6 text-neutral-400 hover:scale-110 hover:text-slate-600" />
             </a>
@@ -33,7 +33,7 @@ export default function Footer() {
             </a>
             . All Rights Reserved.
           </div>
-          <div className="hidden md:flex gap-5 items-center justify-center">
+          <div className="hidden sm:flex gap-5 items-center justify-center">
             <a href="https://github.com/sumitsabarwal789?tab=repositories">
               <IconBrandGithub className="h-6 w-6 text-neutral-400 hover:scale-110 hover:text-slate-600" />
             </a>

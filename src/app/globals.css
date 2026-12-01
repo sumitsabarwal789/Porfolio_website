@@ -16,6 +16,25 @@
   }
 }
 
+/* Shared page layout: every section uses these so edges, columns and
+   vertical spacing stay aligned at each breakpoint. */
+@layer components {
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .section-grid {
+    @apply grid grid-cols-1 gap-4 lg:gap-6;
+  }
+  /* Space above a section title */
+  .section-top {
+    @apply pt-16 md:pt-20 lg:pt-24;
+  }
+  /* Space between a section title and its content */
+  .section-title-gap {
+    @apply pb-8 lg:pb-12;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
