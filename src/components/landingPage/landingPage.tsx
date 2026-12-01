@@ -40,6 +40,8 @@ export function LandingPage() {
           />
           <CardsSection
             img="/DOC.jpg"
+            // Wider than 16:9: show it whole, on its own background colour
+            imgClassName="object-contain object-top bg-[#111827]"
             heading="DocBook.com"
             description="Busy? No Problem. Our business is transforming healthcare accessibility by offering seamless online doctor consultations."
             url="https://docbook-frontend-bkvm.onrender.com"

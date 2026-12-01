@@ -4,15 +4,23 @@ import Image from "next/image";
 import React from "react";
 import { CardBody, CardContainer, CardItem } from "../ui/3d-card";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 interface cardProps {
   img: string;
   heading: string;
   description: string;
   url: string;
+  imgClassName?: string;
 }
 
-export function CardsSection({ img, heading, description, url }: cardProps) {
+export function CardsSection({
+  img,
+  heading,
+  description,
+  url,
+  imgClassName,
+}: cardProps) {
   return (
     <CardContainer
       className="inter-var w-full max-w-[30rem] items-stretch"
@@ -39,8 +47,11 @@ export function CardsSection({ img, heading, description, url }: cardProps) {
             src={img}
             height="1000"
             width="1000"
-            className="h-60 w-full object-cover rounded-xl group-hover/card:shadow-xl"
-            alt="thumbnail"
+            className={cn(
+              "aspect-video w-full object-cover rounded-xl group-hover/card:shadow-xl",
+              imgClassName
+            )}
+            alt={`${heading} preview`}
           />
         </CardItem>
         <div className="flex items-center justify-between pt-10">
