@@ -57,9 +57,9 @@ export function ContactTerminal() {
   return (
     <GlassPanel className="w-full max-w-xl overflow-hidden shadow-glow">
       <div className="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
-        <span className="h-3 w-3 rounded-full bg-pulse/70" />
-        <span className="h-3 w-3 rounded-full bg-signal/70" />
-        <span className="h-3 w-3 rounded-full bg-ink-muted/40" />
+        <span className="h-3 w-3 rounded-full bg-pulse opacity-70" />
+        <span className="h-3 w-3 rounded-full bg-signal opacity-70" />
+        <span className="h-3 w-3 rounded-full bg-ink-muted opacity-40" />
         <span className="ml-3 font-mono text-xs text-ink-muted">~/contact</span>
       </div>
 

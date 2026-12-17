@@ -16,13 +16,20 @@ export function Globe({ className }: { className?: string }) {
   const isMoving = tier !== "static";
 
   useEffect(() => {
-    if (!canvasRef.current) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    // Draw at the size the canvas is actually shown at (×2 for sharpness).
+    let width = canvas.offsetWidth;
+    const onResize = () => {
+      width = canvas.offsetWidth;
+    };
+    window.addEventListener("resize", onResize);
     // Start facing India (cobe's location-to-angle formula).
     let phi = Math.PI - ((HOME[1] * Math.PI) / 180 - Math.PI / 2);
-    const globe = createGlobe(canvasRef.current, {
+    const globe = createGlobe(canvas, {
       devicePixelRatio: 2,
-      width: SIZE * 2,
-      height: SIZE * 2,
+      width: width * 2,
+      height: width * 2,
       phi,
       theta: 0.3,
       dark: 1,
@@ -35,18 +42,21 @@ export function Globe({ className }: { className?: string }) {
       markers: [{ location: HOME, size: 0.08 }],
       onRender: (state) => {
         state.phi = phi;
+        state.width = width * 2;
+        state.height = width * 2;
         if (isMoving) phi += 0.003;
       },
     });
-    return () => globe.destroy();
+    return () => {
+      globe.destroy();
+      window.removeEventListener("resize", onResize);
+    };
   }, [isMoving]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      width={SIZE * 2}
-      height={SIZE * 2}
       className={className}
       style={{ width: "100%", maxWidth: SIZE, aspectRatio: "1" }}
     />

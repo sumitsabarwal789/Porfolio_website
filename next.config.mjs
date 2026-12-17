@@ -6,15 +6,6 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ["@astryxdesign/core"],
   },
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "pbs.twimg.com" },
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "assets.aceternity.com" },
-      { protocol: "https", hostname: "ichef.bbci.co.uk" },
-      { protocol: "https", hostname: "cdn-icons-png.flaticon.com" },
-    ],
-  },
 };
 
 export default nextConfig;

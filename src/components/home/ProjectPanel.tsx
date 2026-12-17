@@ -23,7 +23,7 @@ type ItemComponent = React.ComponentType<{
 function PanelContent({ project, Item }: { project: Project; Item: ItemComponent }) {
   return (
     <>
-      <Item translateZ={30} className="flex items-center justify-between gap-4">
+      <Item translateZ={30} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="font-display text-2xl font-semibold text-ink">{project.title}</h3>
         <span className="font-mono text-xs text-ink-muted">/{project.slug}</span>
       </Item>
