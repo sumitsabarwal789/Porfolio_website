@@ -132,3 +132,23 @@
     background-size: 48px 48px;
   }
 }
+
+/* Skills orbit: chips sit on their ring at --angle, and every ring stops
+   while the pointer or keyboard focus is inside the orbit. */
+@layer components {
+  @media (min-width: 768px) {
+    .orbit-chip {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(var(--angle))
+        translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+    }
+  }
+  .orbit:hover .animate-orbit,
+  .orbit:hover .animate-orbit-reverse,
+  .orbit:focus-within .animate-orbit,
+  .orbit:focus-within .animate-orbit-reverse {
+    animation-play-state: paused;
+  }
+}

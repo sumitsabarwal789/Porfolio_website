@@ -32,8 +32,13 @@ const config: Config = {
       animation: {
         spotlight: "spotlight 2s ease .75s 1 forwards",
         "meteor-effect": "meteor 5s linear infinite",
+        orbit: "orbit var(--orbit-duration, 90s) linear infinite",
+        "orbit-reverse": "orbit var(--orbit-duration, 90s) linear infinite reverse",
       },
       keyframes: {
+        orbit: {
+          to: { transform: "rotate(360deg)" },
+        },
         spotlight: {
           "0%": {
             opacity: "0",
