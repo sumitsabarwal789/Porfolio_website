@@ -59,6 +59,17 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        // Portfolio design tokens (values in globals.css :root)
+        void: "var(--c-void)",
+        surface: "var(--c-surface)",
+        line: "var(--c-line)",
+        ink: {
+          DEFAULT: "var(--c-ink)",
+          muted: "var(--c-ink-muted)",
+        },
+        signal: "var(--c-signal)",
+        pulse: "var(--c-pulse)",
+        // shadcn tokens: still used by old components until they are removed
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -100,7 +111,24 @@ const config: Config = {
           "5": "hsl(var(--chart-5))",
         },
       },
+      fontFamily: {
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      letterSpacing: {
+        hud: "0.3em",
+      },
+      transitionTimingFunction: {
+        "out-expo": "var(--ease-out)",
+      },
+      transitionDuration: {
+        fast: "var(--dur-fast)",
+        base: "var(--dur-base)",
+        slow: "var(--dur-slow)",
+      },
       boxShadow: {
+        glow: "var(--glow-signal)",
+        "glow-pulse": "var(--glow-pulse)",
         input: `0px 2px 3px -1px rgba(0,0,0,0.1), 0px 1px 0px 0px rgba(25,28,33,0.02), 0px 0px 0px 1px rgba(25,28,33,0.08)`,
       },
     },

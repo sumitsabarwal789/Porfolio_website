@@ -1,0 +1,24 @@
+import React from "react";
+
+type SectionHeadingProps = {
+  id?: string;
+  eyebrow: string;
+  title: string;
+};
+
+/** A section's title: a monospace eyebrow label over a level-2 heading. */
+export function SectionHeading({ id, eyebrow, title }: SectionHeadingProps) {
+  return (
+    <header className="section-title-gap flex flex-col items-center gap-3 text-center">
+      <p className="font-mono text-xs uppercase tracking-hud text-signal">
+        {eyebrow}
+      </p>
+      <h2
+        id={id}
+        className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl"
+      >
+        {title}
+      </h2>
+    </header>
+  );
+}

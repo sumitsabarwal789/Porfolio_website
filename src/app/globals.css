@@ -2,18 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Portfolio design tokens: the one place colours, glows and motion timing
+   are defined. Tailwind names in tailwind.config.ts point here. */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: dark;
+
+  --c-void: #05060a;
+  --c-surface: rgb(255 255 255 / 0.04);
+  --c-line: rgb(255 255 255 / 0.1);
+  --c-ink: #e8ecf5;
+  --c-ink-muted: #8a93a6;
+  --c-signal: #22d3ee;
+  --c-pulse: #8b5cf6;
+
+  --glow-signal: 0 0 24px rgb(34 211 238 / 0.35);
+  --glow-pulse: 0 0 32px rgb(139 92 246 / 0.35);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 400ms;
+  --dur-slow: 900ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+::selection {
+  background: rgb(34 211 238 / 0.3);
+  color: var(--c-ink);
 }
 
 /* Shared page layout: every section uses these so edges, columns and
