@@ -1,0 +1,23 @@
+# Secrets: passed in at runtime via docker-compose env_file, never baked into the image
+.env
+.env*
+
+# Host build output and dependencies (the image installs and builds its own)
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+
+# Repo and tooling
+.git
+.github
+.claude
+AGENTS.md
+GEMINI.md
+README.md
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+npm-debug.log*
+.DS_Store
