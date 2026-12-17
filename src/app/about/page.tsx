@@ -1,17 +1,33 @@
-"use client";
-import React from "react";
-import { WavyBackground } from "@/components/ui/wavy-background";
+import type { Metadata } from "next";
+import { GlassPanel } from "@/components/kit/GlassPanel";
+import { Globe } from "@/components/about/Globe";
+import { Timeline } from "@/components/about/Timeline";
+import { PROFILE, TIMELINE } from "@/content/site";
 
-function About() {
+export const metadata: Metadata = {
+  title: "About — Sumit Singh",
+};
+
+export default function About() {
   return (
-    <div className="w-full h-screen relative overflow-hidden flex justify-center items-center">
-      <WavyBackground containerClassName="w-full px-5">
-        <div className="text-4xl sm:text-5xl lg:text-7xl text-center font-medium">
-          <h1>This is an About Section</h1>
-        </div>
-      </WavyBackground>
-    </div>  
-  )
-}
+    <div className="section-container pt-32 pb-24">
+      <header className="section-title-gap flex flex-col gap-3">
+        <p className="font-mono text-xs uppercase tracking-hud text-signal">{"// "}About</p>
+        <h1 className="font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl lg:text-7xl">
+          About
+        </h1>
+        <p className="max-w-2xl text-lg text-ink-muted md:text-xl">{PROFILE.about}</p>
+      </header>
 
-export default About
+      <div className="section-grid lg:grid-cols-[3fr_2fr] lg:items-start">
+        <Timeline entries={TIMELINE} />
+        <GlassPanel as="figure" className="flex flex-col items-center gap-4 p-6 lg:sticky lg:top-28">
+          <Globe />
+          <figcaption className="font-mono text-xs uppercase tracking-hud text-ink-muted">
+            {PROFILE.location}
+          </figcaption>
+        </GlassPanel>
+      </div>
+    </div>
+  );
+}
