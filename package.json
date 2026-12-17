@@ -9,9 +9,12 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.28",
+    "@astryxdesign/theme-neutral": "^0.7.28",
     "@radix-ui/react-label": "^2.1.2",
     "@react-three/drei": "^10.0.5",
     "@react-three/fiber": "9.0.0-alpha.8",
+    "@stylexjs/stylex": "^0.19.2",
     "@tabler/icons-react": "^3.31.0",
     "@types/nodemailer": "^6.4.17",
     "class-variance-authority": "^0.7.1",
@@ -33,6 +36,7 @@
     "three-globe": "^2.42.3"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.28",
     "@types/node": "^20.17.27",
     "@types/react": "^18.3.20",
     "@types/react-dom": "^18.3.5",
