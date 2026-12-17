@@ -1,24 +1,29 @@
-"use client";
-import React from "react";
-import { Boxes } from "@/components/ui/background-boxes";
-import { cn } from "@/lib/utils";
-import { SignupFormDemo } from "@/components/Form";
+import type { Metadata } from "next";
+import { ContactTerminal } from "@/components/contact/ContactTerminal";
+
+export const metadata: Metadata = {
+  title: "Contact — Sumit Singh",
+};
 
 export default function Contact() {
   return (
-    <>
-      <div className="min-h-screen relative w-full overflow-hidden bg-black flex flex-col items-center justify-center px-5 pt-28 pb-12">
-        <div className="absolute inset-0 w-full h-full bg-black z-20 [mask-image:radial-gradient(transparent,white)] pointer-events-none" />
-        <Boxes />
-        <div className={cn("text-white relative z-20 w-full max-w-md")}>
-          <h1 className="text-4xl font-bold text-center pb-2 mb-4 bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50">
-            Send Message
+    <div className="relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0 hud-grid opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+        aria-hidden="true"
+      />
+      <div className="section-container relative flex min-h-svh flex-col items-center justify-center gap-8 pt-32 pb-24">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <p className="font-mono text-xs uppercase tracking-hud text-signal">{"// "}Contact</p>
+          <h1 className="font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl">
+            Contact
           </h1>
-          <div className="">
-            <SignupFormDemo />
-          </div>
-        </div>
+          <p className="max-w-md text-lg text-ink-muted">
+            Have a role or a project in mind? Send a message and I&apos;ll get back to you.
+          </p>
+        </header>
+        <ContactTerminal />
       </div>
-    </>
+    </div>
   );
 }
