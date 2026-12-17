@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import createGlobe from "cobe";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { tokenRgb } from "@/lib/tokens";
+import { webglSupport } from "@/lib/webgl";
 
 const SIZE = 480;
 // New Delhi: where Sumit is based.
@@ -14,10 +15,16 @@ export function Globe({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { tier } = useMotionTier();
   const isMoving = tier !== "static";
+  // Without WebGL (or if cobe fails to start) show a still disc instead of crashing the page.
+  const [hasFailed, setHasFailed] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (!webglSupport().webgl1) {
+      setHasFailed(true);
+      return;
+    }
     // Draw at the size the canvas is actually shown at (×2 for sharpness).
     let width = canvas.offsetWidth;
     const onResize = () => {
@@ -26,7 +33,9 @@ export function Globe({ className }: { className?: string }) {
     window.addEventListener("resize", onResize);
     // Start facing India (cobe's location-to-angle formula).
     let phi = Math.PI - ((HOME[1] * Math.PI) / 180 - Math.PI / 2);
-    const globe = createGlobe(canvas, {
+    let globe: ReturnType<typeof createGlobe>;
+    try {
+      globe = createGlobe(canvas, {
       devicePixelRatio: 2,
       width: width * 2,
       height: width * 2,
@@ -47,11 +56,26 @@ export function Globe({ className }: { className?: string }) {
         if (isMoving) phi += 0.003;
       },
     });
+    } catch {
+      window.removeEventListener("resize", onResize);
+      setHasFailed(true);
+      return;
+    }
     return () => {
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
   }, [isMoving]);
+
+  if (hasFailed) {
+    return (
+      <div
+        data-testid="globe-fallback"
+        aria-hidden="true"
+        className={`aspect-square w-full max-w-[30rem] rounded-full border border-line bg-surface shadow-glow-pulse ${className ?? ""}`}
+      />
+    );
+  }
 
   return (
     <canvas

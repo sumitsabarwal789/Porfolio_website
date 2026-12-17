@@ -5,6 +5,7 @@ import type { MotionTier } from "@/hooks/useMotionTier";
 
 const motion = vi.hoisted(() => ({
   value: { tier: "full" as MotionTier, isReady: true },
+  sphereThrows: false,
 }));
 
 vi.mock("@/hooks/useMotionTier", () => ({
@@ -15,6 +16,7 @@ vi.mock("@/hooks/useMotionTier", () => ({
 vi.mock("next/dynamic", () => ({
   default: () =>
     function SphereStub({ tier }: { tier: string }) {
+      if (motion.sphereThrows) throw new Error("Error creating WebGL context.");
       return <div data-testid="sphere-canvas" data-tier={tier} />;
     },
 }));
@@ -26,7 +28,26 @@ function setTier(tier: MotionTier, isReady = true) {
 }
 
 describe("Hero", () => {
-  beforeEach(() => setTier("full"));
+  beforeEach(() => {
+    setTier("full");
+    motion.sphereThrows = false;
+  });
+
+  it("falls back to the orb, keeping the text, if the sphere fails to start", () => {
+    motion.sphereThrows = true;
+    window.sessionStorage.setItem("intro-seen", "1");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<Hero />);
+    expect(screen.getByTestId("hero-fallback")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sumit Singh");
+    vi.mocked(console.error).mockRestore();
+  });
+
+  it("opens the intro as a dialog with focus on Skip", () => {
+    render(<Hero />);
+    expect(screen.getByRole("dialog", { name: "Intro" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Skip intro" })).toHaveFocus();
+  });
 
   it("shows the fallback orb and no canvas when motion is static", () => {
     setTier("static");

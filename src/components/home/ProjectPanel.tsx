@@ -10,7 +10,7 @@ import type { Project } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const actionClass =
-  "inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 font-mono text-xs uppercase tracking-hud text-ink transition-colors duration-fast ease-out-expo hover:border-signal hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal";
+  "inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-xs uppercase tracking-hud text-ink transition-colors duration-fast ease-out-expo hover:border-signal hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal";
 
 /** What PanelContent needs from a panel item: CardItem (tilting) or PlainItem (still). */
 type ItemComponent = React.ComponentType<{

@@ -7,6 +7,7 @@ import { useMotionTier } from "@/hooks/useMotionTier";
 import { useIntroOnce } from "@/hooks/useIntroOnce";
 import { PROFILE } from "@/content/site";
 import { IntroOverlay } from "./IntroOverlay";
+import { SphereBoundary } from "./SphereBoundary";
 
 const ParticleSphere = dynamic(() => import("./ParticleSphere"), { ssr: false });
 
@@ -43,7 +44,13 @@ export function Hero() {
       {/* Backdrop: faint grid, then the sphere (or its fallback), then a vignette. */}
       <div className="pointer-events-none absolute inset-0 hud-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" aria-hidden="true" />
       <div className="absolute inset-0 md:left-1/2">
-        {hasSphere ? <ParticleSphere tier={tier} /> : <FallbackOrb />}
+        {hasSphere ? (
+          <SphereBoundary fallback={<FallbackOrb />}>
+            <ParticleSphere tier={tier} />
+          </SphereBoundary>
+        ) : (
+          <FallbackOrb />
+        )}
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-void to-transparent" aria-hidden="true" />
 

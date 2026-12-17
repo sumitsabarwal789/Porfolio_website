@@ -46,6 +46,22 @@ describe("useMotionTier", () => {
     expect(result.current.tier).toBe("static");
   });
 
+  it("is static on a WebGL1-only device, since three.js needs WebGL2", () => {
+    mockMatchMedia();
+    vi.restoreAllMocks();
+    mockWebGL("webgl1");
+    const { result } = renderHook(() => useMotionTier());
+    expect(result.current.tier).toBe("static");
+  });
+
+  it("releases the context it opened to probe WebGL", () => {
+    mockMatchMedia();
+    vi.restoreAllMocks();
+    const { loseContext } = mockWebGL(true);
+    renderHook(() => useMotionTier());
+    expect(loseContext).toHaveBeenCalled();
+  });
+
   it("is lite on a small screen", () => {
     mockMatchMedia([SMALL_SCREEN]);
     const { result } = renderHook(() => useMotionTier());

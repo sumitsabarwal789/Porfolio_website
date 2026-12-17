@@ -54,6 +54,16 @@ describe("About page", () => {
     expect(drafts).toHaveLength(TIMELINE.filter((e) => e.isDraft).length);
   });
 
+  it("never skips a heading level", () => {
+    const { container } = render(<About />);
+    const levels = [...container.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) =>
+      Number(h.tagName[1])
+    );
+    for (let i = 1; i < levels.length; i++) {
+      expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
+    }
+  });
+
   it("shows where the owner is based beside the globe", () => {
     render(<About />);
     expect(screen.getByTestId("globe")).toBeInTheDocument();

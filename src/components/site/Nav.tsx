@@ -9,7 +9,7 @@ import { NAV_ITEMS, PROFILE } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const linkClass =
-  "rounded-full px-3 py-1.5 text-sm text-ink-muted transition-colors duration-fast ease-out-expo hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal aria-[current=page]:text-signal";
+  "rounded-full px-3 py-2 text-sm text-ink-muted transition-colors duration-fast ease-out-expo hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal aria-[current=page]:text-signal";
 
 /** Only whole routes are "current"; hash links point into a page. */
 function isCurrent(href: string, pathname: string) {
@@ -72,7 +72,7 @@ export function Nav() {
             {PROFILE.isAvailable && <StatusDot />}
             <button
               type="button"
-              className="rounded-full p-1.5 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal sm:hidden"
+              className="rounded-full p-2 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal sm:hidden"
               aria-label="Menu"
               aria-expanded={isOpen}
               aria-controls="nav-menu"

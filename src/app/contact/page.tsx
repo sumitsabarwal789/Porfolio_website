@@ -15,10 +15,10 @@ export default function Contact() {
       <div className="section-container relative flex min-h-svh flex-col items-center justify-center gap-8 pt-32 pb-24">
         <header className="flex flex-col items-center gap-3 text-center">
           <p className="font-mono text-xs uppercase tracking-hud text-signal">{"// "}Contact</p>
-          <h1 className="font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl">
+          <h1 className="font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl lg:text-7xl">
             Contact
           </h1>
-          <p className="max-w-md text-lg text-ink-muted">
+          <p className="max-w-2xl text-lg text-ink-muted md:text-xl">
             Have a role or a project in mind? Send a message and I&apos;ll get back to you.
           </p>
         </header>

@@ -35,14 +35,22 @@ export function mockMatchMedia(matching: string[] = []) {
   };
 }
 
-/** Make WebGL available (or not) to code that probes it with canvas.getContext. */
-export function mockWebGL(isAvailable: boolean) {
-  return vi
-    .spyOn(HTMLCanvasElement.prototype, "getContext")
-    .mockImplementation(((type: string) =>
-      isAvailable && (type === "webgl2" || type === "webgl")
-        ? ({} as RenderingContext)
-        : null) as typeof HTMLCanvasElement.prototype.getContext);
+/**
+ * Emulate a device's WebGL support: true / "webgl2" = WebGL2 and 1, "webgl1" = WebGL1 only,
+ * false = none. Contexts offer WEBGL_lose_context; the returned spy records each release.
+ */
+export function mockWebGL(level: boolean | "webgl1" | "webgl2") {
+  const has2 = level === true || level === "webgl2";
+  const has1 = has2 || level === "webgl1";
+  const loseContext = vi.fn();
+  const ctx = {
+    getExtension: (name: string) => (name === "WEBGL_lose_context" ? { loseContext } : null),
+  } as unknown as RenderingContext;
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((type: string) =>
+    (type === "webgl2" && has2) || ((type === "webgl" || type === "experimental-webgl") && has1)
+      ? ctx
+      : null) as typeof HTMLCanvasElement.prototype.getContext);
+  return { loseContext };
 }
 
 export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";

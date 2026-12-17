@@ -1,20 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { webglSupport } from "@/lib/webgl";
 
 export type MotionTier = "full" | "lite" | "static";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const SMALL_SCREEN = "(max-width: 767px)";
-
-function hasWebGL(): boolean {
-  try {
-    const canvas = document.createElement("canvas");
-    return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 function detectTier(isWebGL: boolean): MotionTier {
   if (window.matchMedia(REDUCED_MOTION).matches || !isWebGL) return "static";
@@ -34,7 +26,8 @@ export function useMotionTier(): { tier: MotionTier; isReady: boolean } {
   });
 
   useEffect(() => {
-    const isWebGL = hasWebGL();
+    // The sphere is three.js, which needs WebGL2: WebGL1-only devices get the static fallback.
+    const isWebGL = webglSupport().webgl2;
     const update = () => setState({ tier: detectTier(isWebGL), isReady: true });
     update();
     const reduced = window.matchMedia(REDUCED_MOTION);

@@ -37,7 +37,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
               </span>
             )}
           </p>
-          <h3 className="mt-2 font-display text-xl font-semibold text-ink">{entry.title}</h3>
+          <h2 className="mt-2 font-display text-xl font-semibold text-ink">{entry.title}</h2>
           <p className="mt-1 max-w-prose text-ink-muted">{entry.body}</p>
         </motion.li>
       ))}
