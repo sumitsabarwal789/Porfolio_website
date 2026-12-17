@@ -25,3 +25,20 @@ if (!window.matchMedia) {
     })),
   });
 }
+
+// jsdom has no IntersectionObserver (framer-motion's whileInView uses it).
+if (!("IntersectionObserver" in window)) {
+  class IntersectionObserverStub {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  }
+  Object.defineProperty(window, "IntersectionObserver", {
+    writable: true,
+    configurable: true,
+    value: IntersectionObserverStub,
+  });
+}
