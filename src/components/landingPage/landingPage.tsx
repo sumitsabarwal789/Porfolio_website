@@ -6,7 +6,6 @@ import { LampDemo } from "./lamp";
 import { CardsSection } from "./cardSection";
 import { SpotlightNewDemo } from "./about/spotlightbg";
 import { BentoGridThirdDemo } from "./about/bento";
-import Footer from "./footer/footer";
 
 export function LandingPage() {
   return (
@@ -52,7 +51,6 @@ export function LandingPage() {
       <section>
         <BentoGridThirdDemo />
         <SpotlightNewDemo />
-        <Footer />
       </section>
     </>
   );

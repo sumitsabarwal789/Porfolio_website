@@ -4,7 +4,8 @@ import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
 import "./globals.css";
 import { Providers } from "./providers";
-import { FloatingNavDemo } from "@/components/Navbar";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -37,8 +38,9 @@ export default function RootLayout({
     >
       <body className="overflow-x-hidden bg-void font-display text-ink antialiased">
         <Providers>
-          <FloatingNavDemo />
+          <Nav />
           <main>{children}</main>
+          <Footer />
         </Providers>
       </body>
     </html>
