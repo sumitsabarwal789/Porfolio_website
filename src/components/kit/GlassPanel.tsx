@@ -14,16 +14,15 @@ export function GlassPanel<T extends React.ElementType = "div">({
   children,
   ...rest
 }: GlassPanelProps<T>) {
-  const Tag = (as ?? "div") as React.ElementType;
-  return (
-    <Tag
-      className={cn(
+  return React.createElement(
+    as ?? "div",
+    {
+      className: cn(
         "rounded-2xl border border-line bg-surface backdrop-blur-xl",
         className
-      )}
-      {...rest}
-    >
-      {children}
-    </Tag>
+      ),
+      ...rest,
+    },
+    children
   );
 }

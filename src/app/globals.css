@@ -122,3 +122,13 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* HUD grid: thin token-coloured lines, used behind the hero and contact panel. */
+@layer utilities {
+  .hud-grid {
+    background-image:
+      linear-gradient(to right, var(--c-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
