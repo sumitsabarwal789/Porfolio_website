@@ -1,10 +1,11 @@
 /**
  * Pure maths for the contact page's asteroid ring (after the 21st.dev
  * "Asteroid Belt Planet" by kedhareswer, written from scratch): small rocks on
- * near-circular orbits in a ring round the message form, seen at a tilt, so
- * the far side passes behind the form and the near side in front of the page
- * below it. Orbit radii are in units of the ring's inner edge; `ringScale`
- * stretches them to fit round the form. Kept free of the DOM so it can be tested.
+ * near-circular orbits in a ring seen nearly edge-on and turned on screen, so
+ * it runs diagonally across the message form, from beyond its top-right corner
+ * to beyond its bottom-left, and never near the other two corners. Orbit radii
+ * are in units of the ring's inner edge; `diagonalRing` fits them to the form.
+ * Kept free of the DOM so it can be tested.
  */
 
 export type Rock = {
@@ -25,11 +26,14 @@ export type Rock = {
   spin: number;
 };
 
-/** Where a rock is: offset from the ring's centre in ring units (before `ringScale`), and its depth. */
+/** Where a rock is: offset from the ring's centre in ring units, y down, and its depth (z > 0 is the near side). */
 export type Projected = { x: number; y: number; z: number; rot: number };
 
-/** How the ring is seen: its tilt towards the viewer, radians (0 edge-on, π/2 face-on). */
-export type View = { tilt: number };
+/**
+ * How the ring is seen: its tilt towards the viewer (0 edge-on, π/2 face-on)
+ * and its turn on screen, both radians.
+ */
+export type View = { tilt: number; roll: number };
 
 export const RING = {
   inner: 1,
@@ -87,34 +91,39 @@ export function angularSpeed(r: number): number {
   return ((Math.PI * 2) / RING.innerPeriod) * Math.pow(RING.inner / r, 1.5);
 }
 
-/** Where a rock is at time t. z > 0 is the near side, in front of the form; y grows downward. */
+/** Where a rock is at time t, seen through the view. */
 export function project(rock: Rock, t: number, view: View): Projected {
   const a = rock.theta + angularSpeed(rock.r) * t;
   // the ring in its own plane: x across, z towards the viewer at a = π/2, h up
-  const x = rock.r * Math.cos(a);
+  const x0 = rock.r * Math.cos(a);
   const z0 = rock.r * Math.sin(a);
   const y0 = -rock.h;
   // tilt about the x axis: the near side drops on screen, the far side rises
   const ct = Math.cos(view.tilt);
   const st = Math.sin(view.tilt);
+  const y1 = y0 * ct + z0 * st;
+  // turn on screen
+  const cr = Math.cos(view.roll);
+  const sr = Math.sin(view.roll);
   return {
-    x,
-    y: y0 * ct + z0 * st,
+    x: x0 * cr - y1 * sr,
+    y: x0 * sr + y1 * cr,
     z: -y0 * st + z0 * ct,
     rot: rock.rot + rock.spin * t,
   };
 }
 
+/** Tilt of the diagonal ring: nearly edge-on, so it reads as a narrow loop. */
+export const DIAGONAL_TILT = 0.26;
+/** How far past the form's corners the ring's inner edge reaches, as a multiple of the form's half-diagonal. */
+export const REACH = 1.12;
+
 /**
- * Pixels per ring unit, across and down, so the ring's inner edge is a wide,
- * flat ellipse round the form (a w × h box at the centre): `stretch` times
- * the form's half-width across, and just tall enough to clear the form's
- * corners, plus `margin`. So the ring sweeps out past the form's sides but
- * hugs its top and bottom, and rocks in front of the form never cover it.
+ * Fits the ring to a w × h form at the centre: turned to lie along the
+ * diagonal from the form's bottom-left corner to its top-right (y is down),
+ * and scaled, in pixels per ring unit, so its inner edge reaches past those corners.
  */
-export function ringScale(w: number, h: number, view: View, stretch = 2.2, margin = 14): { sx: number; sy: number } {
-  const a = (w / 2) * stretch;
-  // through the corner (w/2, h/2): (w/2)²/a² + (h/2)²/b² = 1
-  const b = h / 2 / Math.sqrt(1 - 1 / (stretch * stretch)) + margin;
-  return { sx: (a + margin) / RING.inner, sy: b / (RING.inner * Math.sin(view.tilt)) };
+export function diagonalRing(w: number, h: number, tilt = DIAGONAL_TILT): { view: View; scale: number } {
+  const halfDiagonal = Math.hypot(w, h) / 2;
+  return { view: { tilt, roll: -Math.atan2(h, w) }, scale: (halfDiagonal * REACH) / RING.inner };
 }

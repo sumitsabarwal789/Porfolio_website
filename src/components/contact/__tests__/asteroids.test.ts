@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { angularSpeed, makeBelt, project, ringScale, RING, seeded, type View } from "@/components/contact/asteroids";
+import { angularSpeed, diagonalRing, makeBelt, project, RING, seeded, type View } from "@/components/contact/asteroids";
 
-const VIEW: View = { tilt: 0.55 };
+const VIEW: View = { tilt: 0.55, roll: 0 };
 
 describe("makeBelt", () => {
   it("makes as many rocks as asked, all inside the ring", () => {
@@ -60,24 +60,31 @@ describe("project", () => {
   });
 });
 
-describe("ringScale", () => {
-  it("never puts a rock in front of the form on top of it", () => {
-    const w = 576, h = 460;
-    const { sx, sy } = ringScale(w, h, VIEW);
-    for (const rock of makeBelt(1500)) {
-      for (let t = 0; t < 70; t += 3.5) {
-        const p = project(rock, t, VIEW);
-        if (p.z <= 0) continue;
-        const inside = Math.abs(p.x * sx) < w / 2 && Math.abs(p.y * sy) < h / 2;
-        expect(inside).toBe(false);
-      }
+describe("diagonalRing", () => {
+  const w = 576, h = 460;
+  const { view, scale } = diagonalRing(w, h);
+  /** every rock's screen position, relative to the form's centre, over one inner orbit */
+  const positions = makeBelt(1200).flatMap((rock) =>
+    Array.from({ length: 20 }, (_, k) => {
+      const p = project(rock, k * 3.5, view);
+      return { x: p.x * scale, y: p.y * scale };
+    })
+  );
+
+  it("reaches out past the form's top-right and bottom-left corners", () => {
+    expect(positions.some((p) => p.x > w / 2 && p.y < -h / 2)).toBe(true);
+    expect(positions.some((p) => p.x < -w / 2 && p.y > h / 2)).toBe(true);
+  });
+
+  it("keeps well away from the form's top-left and bottom-right corners", () => {
+    const clear = Math.min(w, h) * 0.35;
+    for (const p of positions) {
+      expect(Math.hypot(p.x + w / 2, p.y + h / 2)).toBeGreaterThan(clear);
+      expect(Math.hypot(p.x - w / 2, p.y - h / 2)).toBeGreaterThan(clear);
     }
   });
 
-  it("grows with the form", () => {
-    const small = ringScale(300, 400, VIEW);
-    const big = ringScale(600, 500, VIEW);
-    expect(big.sx).toBeGreaterThan(small.sx);
-    expect(big.sy).toBeGreaterThan(small.sy);
+  it("turns to match the form's own diagonal, steeper for a tall form", () => {
+    expect(diagonalRing(400, 800).view.roll).toBeLessThan(diagonalRing(800, 400).view.roll);
   });
 });
