@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sora, JetBrains_Mono } from "next/font/google";
+import { Sora, JetBrains_Mono, Newsreader } from "next/font/google";
 import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
 import "./globals.css";
@@ -10,6 +10,14 @@ import { Footer } from "@/components/site/Footer";
 const sora = Sora({
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+// Editorial serif, used in italic for the home headline's second line.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -33,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${jetbrainsMono.variable}`}
+      className={`${sora.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
       data-theme="dark"
     >
       <body className="overflow-x-hidden bg-void font-display text-ink antialiased">

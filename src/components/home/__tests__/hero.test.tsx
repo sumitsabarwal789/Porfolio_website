@@ -5,20 +5,10 @@ import type { MotionTier } from "@/hooks/useMotionTier";
 
 const motion = vi.hoisted(() => ({
   value: { tier: "full" as MotionTier, isReady: true },
-  sphereThrows: false,
 }));
 
 vi.mock("@/hooks/useMotionTier", () => ({
   useMotionTier: () => motion.value,
-}));
-
-// The real sphere is a WebGL canvas loaded on the client only; stand in for it.
-vi.mock("next/dynamic", () => ({
-  default: () =>
-    function SphereStub({ tier }: { tier: string }) {
-      if (motion.sphereThrows) throw new Error("Error creating WebGL context.");
-      return <div data-testid="sphere-canvas" data-tier={tier} />;
-    },
 }));
 
 import { Hero } from "@/components/home/Hero";
@@ -30,44 +20,75 @@ function setTier(tier: MotionTier, isReady = true) {
 describe("Hero", () => {
   beforeEach(() => {
     setTier("full");
-    motion.sphereThrows = false;
   });
 
-  it("falls back to the orb, keeping the text, if the sphere fails to start", () => {
-    motion.sphereThrows = true;
+  it("rings the orb with the stack and the project screenshots", () => {
     window.sessionStorage.setItem("intro-seen", "1");
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    render(<Hero />);
-    expect(screen.getByTestId("hero-fallback")).toBeInTheDocument();
+    const { container } = render(<Hero />);
+    const panels = container.querySelectorAll(".orbit-panel");
+    expect(panels).toHaveLength(14);
+    for (const name of ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Docker", "Redis"]) {
+      expect(container.querySelector(".orbit-spin")).toHaveTextContent(name);
+    }
+    const shots = new Set(
+      Array.from(container.querySelectorAll<HTMLElement>(".orbit-face--tile"), (el) => el.dataset.src)
+    );
+    expect(shots.size).toBe(2);
+    for (const src of shots) expect(src).toMatch(/PMC|DOC/);
+  });
+
+  it("keeps the ring out of the accessibility tree", () => {
+    window.sessionStorage.setItem("intro-seen", "1");
+    const { container } = render(<Hero />);
+    expect(container.querySelector(".orbit-scene")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("plays the entrance once motion is allowed and the intro is done", () => {
+    window.sessionStorage.setItem("intro-seen", "1");
+    const { container } = render(<Hero />);
+    expect(container.querySelector("section")).toHaveAttribute("data-motion", "on");
+  });
+
+  it("holds the entrance while the intro plays", () => {
+    const { container } = render(<Hero />);
+    expect(container.querySelector("section")).toHaveAttribute("data-motion", "pending");
+  });
+
+  it("skips the entrance and keeps the ring still for static motion", () => {
+    setTier("static");
+    const { container } = render(<Hero />);
+    expect(container.querySelector("section")).toHaveAttribute("data-motion", "off");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sumit Singh");
-    vi.mocked(console.error).mockRestore();
+  });
+
+  it("marks the back-facing panels once placed", () => {
+    setTier("static");
+    const { container } = render(<Hero />);
+    // at rest, the panels at the back of the ring (|angle| > 90°) face away
+    expect(container.querySelectorAll(".orbit-panel.is-back")).toHaveLength(9);
+  });
+
+  it("reads the heading as one sentence", () => {
+    setTier("static");
+    render(<Hero />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Sumit Singh builds for the web." })
+    ).toBeInTheDocument();
+  });
+
+  it("notes availability and the live projects beside the ring", () => {
+    window.sessionStorage.setItem("intro-seen", "1");
+    const { container } = render(<Hero />);
+    const scene = container.querySelector(".orbit-scene");
+    expect(scene).toHaveTextContent("Available for work");
+    expect(scene).toHaveTextContent("2 projects live");
+    expect(scene).toHaveTextContent("PrintMyCase & DocBook");
   });
 
   it("opens the intro as a dialog with focus on Skip", () => {
     render(<Hero />);
     expect(screen.getByRole("dialog", { name: "Intro" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Skip intro" })).toHaveFocus();
-  });
-
-  it("shows the fallback orb and no canvas when motion is static", () => {
-    setTier("static");
-    render(<Hero />);
-    expect(screen.getByTestId("hero-fallback")).toBeInTheDocument();
-    expect(screen.queryByTestId("sphere-canvas")).not.toBeInTheDocument();
-  });
-
-  it("shows the fallback orb before the motion tier is known", () => {
-    setTier("static", false);
-    render(<Hero />);
-    expect(screen.getByTestId("hero-fallback")).toBeInTheDocument();
-  });
-
-  it("renders the particle sphere at the device's tier", () => {
-    setTier("lite");
-    window.sessionStorage.setItem("intro-seen", "1");
-    render(<Hero />);
-    expect(screen.getByTestId("sphere-canvas")).toHaveAttribute("data-tier", "lite");
-    expect(screen.queryByTestId("hero-fallback")).not.toBeInTheDocument();
   });
 
   it("puts the owner's name in the page's one h1", () => {
@@ -80,14 +101,8 @@ describe("Hero", () => {
   it("links the two calls to action to projects and contact", () => {
     window.sessionStorage.setItem("intro-seen", "1");
     render(<Hero />);
-    expect(screen.getByRole("link", { name: /View projects/ })).toHaveAttribute(
-      "href",
-      "#projects"
-    );
-    expect(screen.getByRole("link", { name: /Hire me/ })).toHaveAttribute(
-      "href",
-      "/contact"
-    );
+    expect(screen.getByRole("link", { name: /View projects/ })).toHaveAttribute("href", "#projects");
+    expect(screen.getByRole("link", { name: /Hire me/ })).toHaveAttribute("href", "/contact");
   });
 
   it("plays the intro on a first visit with full motion", () => {

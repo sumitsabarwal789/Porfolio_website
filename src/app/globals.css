@@ -64,6 +64,317 @@
   }
 }
 
+/* Home hero orbit (after the 21st.dev "Orbit Hero" by floodesign). The scene
+   is drawn on a fixed 1440x520 stage that Hero.tsx scales with --orbit-s; the
+   ring's strips are placed from Hero.tsx, these rules hold what stays still. */
+@layer components {
+  .orbit-grid {
+    mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 70%);
+  }
+  .orbit-scene {
+    position: relative;
+    width: 100%;
+    height: calc(520px * var(--orbit-s, 1));
+    margin-top: calc(8px * var(--orbit-s, 1));
+    pointer-events: none;
+  }
+  .orbit-stage {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1440px;
+    height: 520px;
+    margin-left: -720px;
+    transform: scale(var(--orbit-s, 1));
+    transform-origin: 50% 0;
+  }
+  .orbit-lines {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .orbit-line,
+  .orbit-pulse {
+    fill: none;
+  }
+  .orbit-line {
+    stroke: var(--c-line);
+    stroke-width: 1.1;
+  }
+  .orbit-pulse {
+    stroke: var(--c-signal);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 0.08 2;
+    opacity: 0;
+  }
+
+  /* the orb and its ring, seen from a little below */
+  .orbit-world {
+    position: absolute;
+    inset: 0;
+    perspective: 1980px;
+    perspective-origin: 898px 308px;
+  }
+  .orbit-depth {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .orbit-glow,
+  .orbit-core {
+    position: absolute;
+    border-radius: 9999px;
+  }
+  .orbit-glow {
+    left: 545px;
+    top: 40px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle at 40% 35%, var(--c-signal), var(--c-pulse) 45%, transparent 70%);
+    opacity: 0.45;
+    filter: blur(36px);
+  }
+  .orbit-core {
+    left: 630px;
+    top: 125px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--c-ink) 85%, var(--c-signal)),
+      var(--c-signal) 30%,
+      var(--c-pulse) 70%,
+      color-mix(in srgb, var(--c-pulse) 40%, var(--c-void))
+    );
+    box-shadow: var(--glow-signal), var(--glow-pulse);
+  }
+  .orbit-axle {
+    position: absolute;
+    left: 720px;
+    top: 250px;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+  }
+  .orbit-tilt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(15.7deg) rotateZ(-2.8deg);
+  }
+  .orbit-spin,
+  .orbit-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+  }
+  .orbit-path {
+    position: absolute;
+    left: -342px;
+    top: -342px;
+    width: 684px;
+    height: 684px;
+    border-radius: 9999px;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    clip-path: inset(0 0 50% 0);
+    transform: translateY(-52px) rotateX(90deg);
+  }
+  .orbit-strip {
+    position: absolute;
+    overflow: hidden;
+  }
+  .orbit-face {
+    position: absolute;
+    top: 0;
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: opacity var(--dur-base);
+  }
+  .orbit-face--glass {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--c-ink) 9%, var(--c-void)),
+      color-mix(in srgb, var(--c-ink) 15%, var(--c-void)) 42%,
+      color-mix(in srgb, var(--c-ink) 6%, var(--c-void))
+    );
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+  .orbit-face--tile {
+    background-color: var(--c-void);
+    background-size: cover;
+    background-position: 50% 0;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+  .orbit-face--dark {
+    background: linear-gradient(
+      90deg,
+      var(--c-void),
+      color-mix(in srgb, var(--c-pulse) 45%, var(--c-void)) 65%,
+      color-mix(in srgb, var(--c-signal) 35%, var(--c-void))
+    );
+  }
+  .orbit-icon {
+    background: linear-gradient(150deg, var(--c-signal), var(--c-pulse));
+  }
+  /* Panels turned away show their plain back. !important beats the screenshot
+     set inline on tiles, which would otherwise show mirrored. */
+  .orbit-panel.is-back .orbit-face {
+    background: color-mix(in srgb, var(--c-ink) 5%, var(--c-void)) !important;
+    box-shadow: none;
+  }
+  .orbit-panel.is-back .orbit-face > * {
+    opacity: 0;
+  }
+
+  /* floating notes and the badge */
+  .orbit-note {
+    position: absolute;
+  }
+  .orbit-float {
+    position: absolute;
+    inset: 0;
+  }
+  .orbit-note--left {
+    left: 110px;
+    top: 40px;
+    width: 210px;
+    height: 196px;
+    rotate: -6deg;
+  }
+  .orbit-note--right {
+    left: 1130px;
+    top: 145px;
+    width: 200px;
+    height: 185px;
+    rotate: 8deg;
+  }
+  .orbit-badge {
+    position: absolute;
+    left: 1250px;
+    top: -20px;
+    width: 90px;
+    height: 90px;
+  }
+  .orbit-badge-ring {
+    width: 90px;
+    height: 90px;
+  }
+  .orbit-badge-text {
+    font-size: 7.4px;
+    letter-spacing: 0.2em;
+  }
+  .orbit-star {
+    position: absolute;
+    left: 31px;
+    top: 31px;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* entrance and idle motion: only once the intro is done, never for static motion */
+  .orbit-root[data-motion="pending"] .orbit-rise,
+  .orbit-root[data-motion="pending"] .orbit-scene {
+    opacity: 0;
+  }
+  .orbit-root[data-motion="on"] .orbit-rise > * {
+    animation: orbit-rise 1s var(--ease-out) both;
+  }
+  .orbit-root[data-motion="on"] .orbit-rise > :nth-child(2) { animation-delay: 0.15s; }
+  .orbit-root[data-motion="on"] .orbit-rise > :nth-child(3) { animation-delay: 0.35s; }
+  .orbit-root[data-motion="on"] .orbit-rise > :nth-child(4) { animation-delay: 0.5s; }
+  .orbit-root[data-motion="on"] .orbit-axle {
+    animation: orbit-ring-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+  }
+  .orbit-root[data-motion="on"] .orbit-glow,
+  .orbit-root[data-motion="on"] .orbit-core,
+  .orbit-root[data-motion="on"] .orbit-strip,
+  .orbit-root[data-motion="on"] .orbit-path {
+    animation: orbit-fade 1.2s ease 0.6s both;
+  }
+  .orbit-root[data-motion="on"] .orbit-note--left {
+    animation: orbit-pop-left 1.1s cubic-bezier(0.2, 1.25, 0.35, 1) 0.8s both;
+  }
+  .orbit-root[data-motion="on"] .orbit-note--right {
+    animation: orbit-pop-right 1.1s cubic-bezier(0.2, 1.25, 0.35, 1) 0.95s both;
+  }
+  .orbit-root[data-motion="on"] .orbit-note--left .orbit-float {
+    animation: orbit-float 6s ease-in-out 2s infinite;
+  }
+  .orbit-root[data-motion="on"] .orbit-note--right .orbit-float {
+    animation: orbit-float 6.8s ease-in-out 2.4s infinite reverse;
+  }
+  .orbit-root[data-motion="on"] .orbit-line {
+    stroke-dasharray: 1;
+    animation: orbit-draw 1.3s cubic-bezier(0.5, 0, 0.2, 1) 1.2s both;
+  }
+  .orbit-root[data-motion="on"] .orbit-pulse {
+    animation: orbit-pulse 5.5s cubic-bezier(0.45, 0, 0.3, 1) 2.4s infinite both;
+  }
+  .orbit-root[data-motion="on"] .orbit-pulse--late {
+    animation-delay: 4.2s;
+  }
+  .orbit-root[data-motion="on"] .orbit-badge {
+    animation: orbit-pop 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) 0.8s both;
+  }
+  .orbit-root[data-motion="on"] .orbit-badge-ring {
+    animation: orbit-turn 22s linear infinite;
+  }
+  .orbit-root[data-motion="on"] .orbit-star {
+    animation: orbit-twinkle 4s ease-in-out 2s infinite;
+  }
+}
+
+@keyframes orbit-rise {
+  from { opacity: 0; translate: 0 18px; filter: blur(12px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+@keyframes orbit-ring-in {
+  from { transform: translateY(60px) scale(0.72); }
+  to { transform: none; }
+}
+@keyframes orbit-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes orbit-pop-left {
+  from { opacity: 0; transform: rotate(-10deg) translate(-30px, 20px) scale(0.86); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes orbit-pop-right {
+  from { opacity: 0; transform: rotate(10deg) translate(30px, 20px) scale(0.86); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes orbit-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -9px; rotate: -1.2deg; }
+}
+@keyframes orbit-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes orbit-pulse {
+  0% { stroke-dashoffset: 0.08; opacity: 0; }
+  8% { opacity: 1; }
+  55% { opacity: 1; }
+  70%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes orbit-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes orbit-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(0.78) rotate(45deg); }
+}
+
 /* Skills orbit: chips sit on their ring at --angle, and every ring stops
    while the pointer or keyboard focus is inside the orbit. */
 @layer components {
