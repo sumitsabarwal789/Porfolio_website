@@ -12,7 +12,13 @@ export type Project = {
 };
 
 export type SkillGroupId = "frontend" | "backend" | "infra";
-export type SkillGroup = { id: SkillGroupId; label: string; skills: string[] };
+export type SkillGroup = {
+  id: SkillGroupId;
+  label: string;
+  /** One line on what the group covers, shown under its name. */
+  summary: string;
+  skills: string[];
+};
 
 export type TimelineEntry = {
   period: string;
@@ -69,6 +75,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "frontend",
     label: "Frontend",
+    summary: "Interfaces people see and touch.",
     skills: [
       "HTML/CSS/JS",
       "TypeScript",
@@ -86,6 +93,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "backend",
     label: "Backend",
+    summary: "APIs, data and real-time systems.",
     skills: [
       "MongoDB",
       "PostgreSQL",
@@ -104,6 +112,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "infra",
     label: "Infrastructure",
+    summary: "Shipping it and keeping it running.",
     skills: [
       "Docker",
       "Kubernetes",

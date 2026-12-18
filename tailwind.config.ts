@@ -40,15 +40,6 @@ const config: Config = {
         glow: "var(--glow-signal)",
         "glow-pulse": "var(--glow-pulse)",
       },
-      animation: {
-        orbit: "orbit var(--orbit-duration, 90s) linear infinite",
-        "orbit-reverse": "orbit var(--orbit-duration, 90s) linear infinite reverse",
-      },
-      keyframes: {
-        orbit: {
-          to: { transform: "rotate(360deg)" },
-        },
-      },
     },
   },
   plugins: [],
