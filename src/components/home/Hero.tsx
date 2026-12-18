@@ -20,9 +20,9 @@ import { PANELS, isBackFacing, stripsOf, type Panel } from "./orbit";
 
 /**
  * Home hero, after the 21st.dev "Orbit Hero" (floodesign): an editorial
- * headline over a glowing orb wrapped in a slowly turning 3D ring of curved
- * cards (the stack) and project screenshots, with two floating notes, lines
- * that draw in and a turning badge. Static motion (reduced motion, no WebGL,
+ * headline over Sumit's avatar, backlit by a glow and wrapped in a slowly
+ * turning 3D ring of curved cards (the stack) and project screenshots, with
+ * two floating notes, lines that draw in and a turning badge. Static motion (reduced motion, no WebGL,
  * before the tier is known) shows the ring still and skips the entrance.
  */
 
@@ -219,7 +219,16 @@ export function Hero() {
           <div className="orbit-world">
             <div className="orbit-depth">
               <span className="orbit-glow" />
-              <span className="orbit-core" />
+              <Image
+                src="/avatar.webp"
+                alt=""
+                width={436}
+                height={836}
+                sizes="240px"
+                priority
+                className="orbit-avatar"
+                draggable={false}
+              />
               <div className="orbit-axle">
                 <div className="orbit-tilt">
                   <span className="orbit-path" />

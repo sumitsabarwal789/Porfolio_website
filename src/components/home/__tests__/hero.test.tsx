@@ -37,6 +37,16 @@ describe("Hero", () => {
     for (const src of shots) expect(src).toMatch(/PMC|DOC/);
   });
 
+  it("stands the cut-out avatar at the ring's centre", () => {
+    window.sessionStorage.setItem("intro-seen", "1");
+    const { container } = render(<Hero />);
+    const avatar = container.querySelector<HTMLImageElement>(".orbit-depth img.orbit-avatar");
+    expect(avatar).not.toBeNull();
+    expect(avatar!.getAttribute("src")).toContain("avatar.webp");
+    // decorative: the heading already names the person
+    expect(avatar).toHaveAttribute("alt", "");
+  });
+
   it("keeps the ring out of the accessibility tree", () => {
     window.sessionStorage.setItem("intro-seen", "1");
     const { container } = render(<Hero />);
