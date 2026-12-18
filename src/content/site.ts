@@ -11,7 +11,7 @@ export type Project = {
   repoUrl?: string;
 };
 
-export type SkillGroupId = "frontend" | "backend" | "infra";
+export type SkillGroupId = "frontend" | "backend" | "infra" | "soft";
 export type SkillGroup = {
   id: SkillGroupId;
   label: string;
@@ -120,6 +120,25 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Cloudflare Workers",
       "Monorepo/Turborepo",
       "Zapier",
+    ],
+  },
+  {
+    id: "soft",
+    label: "Soft skills",
+    summary: "How I work with people and get things shipped.",
+    skills: [
+      "Team collaboration",
+      "Clear communication",
+      "Problem solving",
+      "Ownership",
+      "Time management",
+      "Adaptability",
+      "Critical thinking",
+      "Attention to detail",
+      "Code reviews",
+      "Technical writing",
+      "Agile / Scrum",
+      "Quick learner",
     ],
   },
 ];

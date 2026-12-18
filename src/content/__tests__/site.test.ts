@@ -62,18 +62,27 @@ describe("PROJECTS", () => {
 });
 
 describe("SKILL_GROUPS", () => {
-  it("has exactly the frontend, backend and infra groups", () => {
+  it("has exactly the frontend, backend, infra and soft-skills groups", () => {
     expect(SKILL_GROUPS.map((g) => g.id)).toEqual([
       "frontend",
       "backend",
       "infra",
+      "soft",
     ]);
   });
 
-  it("puts every skill from today's lists in exactly one group", () => {
-    const all = SKILL_GROUPS.flatMap((g) => g.skills);
+  it("puts every skill from today's lists in exactly one technical group", () => {
+    const all = SKILL_GROUPS.filter((g) => g.id !== "soft").flatMap((g) => g.skills);
     expect(new Set(all).size).toBe(all.length);
     expect([...all].sort()).toEqual([...TODAY_SKILLS].sort());
+  });
+
+  it("lists 10 to 12 soft skills, none repeated anywhere", () => {
+    const soft = SKILL_GROUPS.find((g) => g.id === "soft")!.skills;
+    expect(soft.length).toBeGreaterThanOrEqual(10);
+    expect(soft.length).toBeLessThanOrEqual(12);
+    const all = SKILL_GROUPS.flatMap((g) => g.skills);
+    expect(new Set(all).size).toBe(all.length);
   });
 });
 

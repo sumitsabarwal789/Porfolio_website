@@ -1,5 +1,5 @@
 import React from "react";
-import { IconCloudComputing, IconLayout, IconServer, type Icon } from "@tabler/icons-react";
+import { IconCloudComputing, IconLayout, IconServer, IconUsersGroup, type Icon } from "@tabler/icons-react";
 import { SectionHeading } from "@/components/kit/SectionHeading";
 import { GlassPanel } from "@/components/kit/GlassPanel";
 import { SKILL_GROUPS, type SkillGroupId } from "@/content/site";
@@ -8,15 +8,16 @@ const ICONS: Record<SkillGroupId, Icon> = {
   frontend: IconLayout,
   backend: IconServer,
   infra: IconCloudComputing,
+  soft: IconUsersGroup,
 };
 
-/** The stack in three panels, one per group, each with its name, what it covers and its skills. */
+/** The skills in four panels (2×2 from tablets up), one per group, each with its name, what it covers and its skills. */
 export function SkillsSection() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="section-container section-top scroll-mt-24">
       <SectionHeading id="skills-title" eyebrow="02 / Stack" title="Skills" />
 
-      <div className="section-grid md:grid-cols-3">
+      <div className="section-grid md:grid-cols-2">
         {SKILL_GROUPS.map((group) => {
           const GroupIcon = ICONS[group.id];
           return (
