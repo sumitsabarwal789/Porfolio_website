@@ -54,7 +54,11 @@ export function Nav() {
         as="nav"
         variant="liquid"
         aria-label="Main"
-        className="w-full max-w-3xl rounded-full px-4 py-2"
+        data-open={isOpen || undefined}
+        className={cn(
+          "nav-glass w-full max-w-3xl px-4 py-2 transition-[border-radius] duration-fast",
+          isOpen ? "rounded-3xl sm:rounded-full" : "rounded-full"
+        )}
       >
         <div className="flex items-center justify-between gap-4">
           <Link

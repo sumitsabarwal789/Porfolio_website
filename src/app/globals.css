@@ -102,6 +102,21 @@
       linear-gradient(to bottom, color-mix(in srgb, var(--c-ink) 6%, transparent), transparent 50%);
     pointer-events: none;
   }
+
+  /* The nav's glass on small screens: there it covers bright content (the
+     projects folder, the hero), so the clear glass gets a dark base and a
+     stronger blur to keep the links readable. Desktop keeps the clear glass. */
+  @media (max-width: 639px) {
+    .nav-glass {
+      background-color: color-mix(in srgb, var(--c-void) 72%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    /* the open menu is read, not glanced at: nearly solid */
+    .nav-glass[data-open] {
+      background-color: color-mix(in srgb, var(--c-void) 92%, transparent);
+    }
+  }
 }
 
 /* Home hero orbit (after the 21st.dev "Orbit Hero" by floodesign). The scene
