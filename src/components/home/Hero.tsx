@@ -223,7 +223,7 @@ export function Hero() {
                 src="/avatar.webp"
                 alt=""
                 width={436}
-                height={836}
+                height={917}
                 sizes="240px"
                 priority
                 className="orbit-avatar"

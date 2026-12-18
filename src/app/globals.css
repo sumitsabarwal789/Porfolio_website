@@ -136,7 +136,9 @@
   /* The avatar stands at the ring's axis: its chin at the ring's centre, so
      the ring wraps its torso, back cards passing behind and front ones in
      front. Its dark clothes would sink into the page, so a thin cyan rim
-     light picks out its edge, and its cut-off hem fades out. */
+     light picks out its edge. The image is opaque all the way down to the
+     jacket hem (94% of its height); only the strip of jeans below it fades,
+     so the ring's back cards never show through the body. */
   .orbit-avatar {
     position: absolute;
     left: 600px;
@@ -147,7 +149,7 @@
     transform: translateZ(0);
     filter: drop-shadow(0 0 1px color-mix(in srgb, var(--c-signal) 70%, transparent))
       drop-shadow(0 0 22px color-mix(in srgb, var(--c-signal) 30%, transparent));
-    mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
+    mask-image: linear-gradient(to bottom, black 94%, transparent);
   }
   .orbit-axle {
     position: absolute;
