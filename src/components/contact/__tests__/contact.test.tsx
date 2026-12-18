@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 const toast = vi.hoisted(() => ({ show: vi.fn() }));
 vi.mock("@astryxdesign/core/Toast", () => ({ useToast: () => toast.show }));
 
-import { ContactTerminal } from "@/components/contact/ContactTerminal";
+import { ContactForm } from "@/components/contact/ContactForm";
 
 const FALLBACK = "Couldn't send your message. Try again or email me directly.";
 
@@ -25,7 +25,7 @@ function isBlocked(button: HTMLElement) {
   );
 }
 
-describe("ContactTerminal", () => {
+describe("ContactForm", () => {
   beforeEach(() => {
     toast.show.mockReset();
   });
@@ -35,7 +35,7 @@ describe("ContactTerminal", () => {
 
   it("keeps Send disabled until all three fields are filled", async () => {
     const user = userEvent.setup();
-    render(<ContactTerminal />);
+    render(<ContactForm />);
     expect(isBlocked(submitButton())).toBe(true);
     await user.type(screen.getByLabelText(/Name/), "Ada");
     await user.type(screen.getByLabelText(/Email/), "ada@example.com");
@@ -50,7 +50,7 @@ describe("ContactTerminal", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const user = userEvent.setup();
-    render(<ContactTerminal />);
+    render(<ContactForm />);
     await fillForm(user);
     await user.click(submitButton());
 
@@ -80,7 +80,7 @@ describe("ContactTerminal", () => {
       )
     );
     const user = userEvent.setup();
-    render(<ContactTerminal />);
+    render(<ContactForm />);
     await fillForm(user);
     await user.click(submitButton());
 
@@ -93,7 +93,7 @@ describe("ContactTerminal", () => {
   it("falls back to a plain error when the network fails, keeping the input", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
     const user = userEvent.setup();
-    render(<ContactTerminal />);
+    render(<ContactForm />);
     await fillForm(user);
     await user.click(submitButton());
 
@@ -105,7 +105,7 @@ describe("ContactTerminal", () => {
   it("falls back to a plain error when the server sends no error text", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("oops", { status: 502 })));
     const user = userEvent.setup();
-    render(<ContactTerminal />);
+    render(<ContactForm />);
     await fillForm(user);
     await user.click(submitButton());
 

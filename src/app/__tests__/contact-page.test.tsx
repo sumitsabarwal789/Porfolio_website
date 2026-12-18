@@ -12,7 +12,7 @@ import Contact from "@/app/contact/page";
 describe("Contact page", () => {
   it("has one level-1 heading", () => {
     render(<Contact />);
-    expect(screen.getByRole("heading", { level: 1, name: /Let's talk\s*about your next build\./ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /Let's\s*talk\./ })).toBeInTheDocument();
   });
 
   it("keeps the message form", () => {
@@ -26,10 +26,10 @@ describe("Contact page", () => {
     expect(screen.getByRole("link", { name: PROFILE.email })).toHaveAttribute("href", `mailto:${PROFILE.email}`);
   });
 
-  it("keeps the asteroid ring out of the accessibility tree", () => {
+  it("keeps the blobs out of the accessibility tree", () => {
     const { container } = render(<Contact />);
     const canvases = container.querySelectorAll("canvas");
-    expect(canvases).toHaveLength(2);
+    expect(canvases).toHaveLength(1);
     for (const c of canvases) expect(c).toHaveAttribute("aria-hidden", "true");
   });
 });

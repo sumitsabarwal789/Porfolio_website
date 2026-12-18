@@ -828,3 +828,68 @@
     }
   }
 }
+
+/* Contact form, minimal style (after the 21st.dev "Neural Access Login"):
+   monospace labels over underline-only fields, and a white pill to send.
+   Deliberately outside @layer: the design system's own styles are unlayered,
+   so layered rules would lose to them. Every selector is scoped to
+   .access-form, so no other field or button changes. */
+.access-form label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-ink-muted);
+}
+.access-form .access-control {
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-ink) 22%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 0;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.access-form .access-control:hover {
+  border-bottom-color: color-mix(in srgb, var(--c-ink) 40%, transparent);
+  background: transparent;
+}
+.access-form .access-control:focus-within {
+  border-bottom-color: var(--c-signal);
+  box-shadow: 0 1px 0 0 var(--c-signal);
+  outline: none;
+}
+.access-form .access-control input,
+.access-form .access-control textarea {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9375rem;
+  color: var(--c-ink);
+  background: transparent;
+  padding-inline: 0;
+}
+.access-form .access-control input::placeholder,
+.access-form .access-control textarea::placeholder {
+  color: color-mix(in srgb, var(--c-ink-muted) 60%, transparent);
+}
+.access-form .access-submit .astryx-button {
+  height: 3.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--c-ink);
+  color: var(--c-void);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.access-form .access-submit .astryx-button:hover {
+  background: #ffffff;
+  box-shadow: var(--glow-signal);
+}
+.access-form .access-submit .astryx-button[aria-disabled="true"],
+.access-form .access-submit .astryx-button:disabled {
+  background: color-mix(in srgb, var(--c-ink) 20%, transparent);
+  color: var(--c-ink-muted);
+  box-shadow: none;
+}
