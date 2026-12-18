@@ -26,8 +26,10 @@ describe("Contact page", () => {
     expect(screen.getByRole("link", { name: PROFILE.email })).toHaveAttribute("href", `mailto:${PROFILE.email}`);
   });
 
-  it("keeps the planet out of the accessibility tree", () => {
+  it("keeps the asteroid ring out of the accessibility tree", () => {
     const { container } = render(<Contact />);
-    expect(container.querySelector("canvas")).toHaveAttribute("aria-hidden", "true");
+    const canvases = container.querySelectorAll("canvas");
+    expect(canvases).toHaveLength(2);
+    for (const c of canvases) expect(c).toHaveAttribute("aria-hidden", "true");
   });
 });
