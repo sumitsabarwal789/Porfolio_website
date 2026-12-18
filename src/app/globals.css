@@ -243,13 +243,15 @@
     position: absolute;
     overflow: hidden;
   }
+  /* --veil fades a panel while it passes in front of the avatar's face (set from Hero.tsx);
+     on the faces, not the panel, since opacity on a 3D panel would flatten its strips */
   .orbit-face {
     position: absolute;
     top: 0;
     display: block;
     border-radius: 14px;
     overflow: hidden;
-    transition: opacity var(--dur-base);
+    opacity: var(--veil, 1);
   }
   .orbit-face--glass {
     background: linear-gradient(

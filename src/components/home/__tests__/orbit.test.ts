@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PANELS, RING, isBackFacing, stripsOf } from "@/components/home/orbit";
+import { PANELS, RING, VEIL, isBackFacing, stripsOf, veilOf, type Panel } from "@/components/home/orbit";
 
 describe("orbit ring geometry", () => {
   it("cuts a panel into strips no wider than the step, spanning its arc", () => {
@@ -30,5 +30,42 @@ describe("orbit ring geometry", () => {
       if (p.kind === "card") expect(p.index).toBeLessThan(6);
       if (p.kind === "tile") expect(p.index).toBeLessThan(2);
     }
+  });
+});
+
+describe("veilOf", () => {
+  const high: Panel = { angle: 0, arc: 20, y: -30, height: 90, kind: "glass" };
+  const low: Panel = { ...high, y: 140, height: 60 };
+
+  it("fades a panel to faint glass as it passes in front of the face", () => {
+    expect(veilOf(high, 0)).toBeCloseTo(VEIL.min);
+  });
+
+  it("leaves it whole once it has moved off the face, and behind him", () => {
+    expect(veilOf(high, 60)).toBe(1);
+    expect(veilOf(high, -60)).toBe(1);
+    expect(veilOf(high, 180)).toBe(1);
+  });
+
+  it("fades smoothly in between, never jumping", () => {
+    let last = veilOf(high, -60);
+    for (let s = -60; s <= 0; s += 0.5) {
+      const v = veilOf(high, s);
+      expect(Math.abs(v - last)).toBeLessThan(0.08);
+      expect(v).toBeLessThanOrEqual(last + 1e-9);
+      last = v;
+    }
+  });
+
+  it("leaves panels that cross only his torso alone", () => {
+    expect(veilOf(low, 0)).toBe(1);
+  });
+
+  it("veils the plain and gradient panels that sit at head height", () => {
+    const veiled = PANELS.filter((p) => p.kind === "dark" || p.kind === "glass").filter((p) =>
+      Array.from({ length: 360 }, (_, s) => veilOf(p, s)).some((v) => v < 0.5)
+    );
+    expect(veiled.some((p) => p.kind === "dark")).toBe(true);
+    expect(veiled.filter((p) => p.kind === "glass").length).toBeGreaterThanOrEqual(2);
   });
 });

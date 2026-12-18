@@ -16,7 +16,7 @@ import { useMotionTier } from "@/hooks/useMotionTier";
 import { useIntroOnce } from "@/hooks/useIntroOnce";
 import { PROFILE, PROJECTS } from "@/content/site";
 import { IntroOverlay } from "./IntroOverlay";
-import { PANELS, isBackFacing, stripsOf, type Panel } from "./orbit";
+import { PANELS, isBackFacing, stripsOf, veilOf, type Panel } from "./orbit";
 
 /**
  * Home hero, after the 21st.dev "Orbit Hero" (floodesign): an editorial
@@ -130,12 +130,14 @@ export function Hero() {
     });
   }, []);
 
-  // Turn the ring; back-facing panels drop their content. Still for static motion, asleep off screen.
+  // Turn the ring; back-facing panels drop their content, and panels passing in front of the
+  // avatar's face fade to faint glass so they never hide it. Still for static motion, asleep off screen.
   useEffect(() => {
     const spin = spinRef.current;
     if (!spin || !isReady) return;
     const panels = Array.from(spin.children) as HTMLElement[];
     const back: (boolean | null)[] = panels.map(() => null);
+    const veil: number[] = panels.map(() => -1);
     const place = (a: number) => {
       spin.style.transform = `rotateY(${a.toFixed(2)}deg)`;
       panels.forEach((el, i) => {
@@ -143,6 +145,12 @@ export function Hero() {
         if (b !== back[i]) {
           back[i] = b;
           el.classList.toggle("is-back", b);
+        }
+        // rounded, so the style is only touched when the fade visibly changes
+        const v = Math.round(veilOf(PANELS[i], a) * 50) / 50;
+        if (v !== veil[i]) {
+          veil[i] = v;
+          el.style.setProperty("--veil", String(v));
         }
       });
     };

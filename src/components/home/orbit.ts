@@ -82,3 +82,30 @@ export function stripsOf(p: Panel, radius: number = RING.radius): { width: numbe
 export function isBackFacing(panelAngle: number, spin: number): boolean {
   return Math.cos(((panelAngle + spin) * Math.PI) / 180) < 0.02;
 }
+
+/**
+ * The avatar's head, in the scene's px round the ring's axis: half its width,
+ * and the line its chin and beard reach down to, measured from the ring's
+ * centre. A panel whose top edge is above that line passes the face.
+ */
+export const HEAD = { halfWidth: 80, chinLine: 45 } as const;
+/** How see-through a panel goes over the face, and over how many px it fades. */
+export const VEIL = { min: 0.16, fade: 55 } as const;
+
+/**
+ * How opaque a panel is drawn once the ring has turned by spin: 1, except
+ * while it passes in front of the avatar's face, where it fades to a faint
+ * glass so the face stays visible. Panels behind him, and those crossing only
+ * his torso, stay as they are.
+ */
+export function veilOf(panel: Panel, spin: number, radius: number = RING.radius): number {
+  if (panel.y - panel.height / 2 > HEAD.chinLine) return 1;
+  const a = ((panel.angle + spin) * Math.PI) / 180;
+  if (Math.cos(a) <= 0) return 1;
+  const halfWidth = (radius * panel.arc * Math.PI) / 360;
+  // how far the panel's nearest edge is from the face's centre line
+  const gap = Math.abs(radius * Math.sin(a)) - halfWidth;
+  const t = Math.min(1, Math.max(0, (HEAD.halfWidth + VEIL.fade - gap) / VEIL.fade));
+  const eased = t * t * (3 - 2 * t);
+  return 1 - (1 - VEIL.min) * eased;
+}
