@@ -249,7 +249,7 @@ export function Hero() {
           </div>
 
           <div className="orbit-note orbit-note--left hidden xl:block">
-            <span className="orbit-float flex h-full flex-col justify-between rounded-3xl border border-line bg-surface p-6 text-left backdrop-blur-xl">
+            <span className="orbit-float liquid-glass flex h-full flex-col justify-between rounded-3xl p-6 text-left">
               <span className="relative flex size-8 items-center justify-center rounded-full border border-line">
                 <span className="absolute inline-flex size-3 animate-ping rounded-full bg-signal opacity-60 motion-reduce:animate-none" />
                 <span className="relative inline-flex size-2 rounded-full bg-signal" />
@@ -262,7 +262,7 @@ export function Hero() {
           </div>
 
           <div className="orbit-note orbit-note--right hidden xl:block">
-            <span className="orbit-float flex h-full flex-col justify-between rounded-3xl border border-line bg-surface p-6 text-left backdrop-blur-xl">
+            <span className="orbit-float liquid-glass flex h-full flex-col justify-between rounded-3xl p-6 text-left">
               <span className="flex">
                 {PROJECTS.map((p) => (
                   <Image

@@ -52,8 +52,9 @@ export function Nav() {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <GlassPanel
         as="nav"
+        variant="liquid"
         aria-label="Main"
-        className="w-full max-w-3xl rounded-full px-4 py-2 shadow-glow"
+        className="w-full max-w-3xl rounded-full px-4 py-2"
       >
         <div className="flex items-center justify-between gap-4">
           <Link

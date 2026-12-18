@@ -32,4 +32,19 @@ describe("GlassPanel", () => {
     );
     expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
   });
+
+  it("is frosted by default and liquid glass when asked, never both", () => {
+    const { container } = render(
+      <>
+        <GlassPanel data-testid="frost">a</GlassPanel>
+        <GlassPanel data-testid="liquid" variant="liquid">b</GlassPanel>
+      </>
+    );
+    const frost = container.querySelector('[data-testid="frost"]')!;
+    const liquid = container.querySelector('[data-testid="liquid"]')!;
+    expect(frost.className).toContain("bg-surface");
+    expect(frost.className).not.toContain("liquid-glass");
+    expect(liquid.className).toContain("liquid-glass");
+    expect(liquid.className).not.toContain("bg-surface");
+  });
 });

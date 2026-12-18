@@ -3,13 +3,24 @@ import { cn } from "@/lib/utils";
 
 type GlassPanelProps<T extends React.ElementType> = {
   as?: T;
+  /**
+   * frost (default): the site's frosted panel, for every card and list.
+   * liquid: clearer glass with a lit curved rim, kept for small accents with colour moving behind them.
+   */
+  variant?: "frost" | "liquid";
   className?: string;
   children: React.ReactNode;
-} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className" | "children">;
+} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className" | "children" | "variant">;
 
-/** The site's one frosted-glass surface: every panel, bar and card uses it. */
+const VARIANTS = {
+  frost: "rounded-2xl border border-line bg-surface backdrop-blur-xl",
+  liquid: "liquid-glass rounded-2xl",
+} as const;
+
+/** The site's one glass surface: every panel, bar and card uses it. */
 export function GlassPanel<T extends React.ElementType = "div">({
   as,
+  variant = "frost",
   className,
   children,
   ...rest
@@ -17,10 +28,7 @@ export function GlassPanel<T extends React.ElementType = "div">({
   return React.createElement(
     as ?? "div",
     {
-      className: cn(
-        "rounded-2xl border border-line bg-surface backdrop-blur-xl",
-        className
-      ),
+      className: cn(VARIANTS[variant], className),
       ...rest,
     },
     children
