@@ -224,9 +224,10 @@ export function Hero() {
             <path className="orbit-pulse orbit-pulse--late" pathLength={1} d="M1232 330C1230 372 1180 398 1010 392" />
           </svg>
 
+          {/* the halo stays out of the 3D world: there it would share the avatar's depth, and phones may paint it over his face */}
+          <span className="orbit-glow" />
           <div className="orbit-world">
             <div className="orbit-depth">
-              <span className="orbit-glow" />
               <Image
                 src="/avatar.webp"
                 alt=""

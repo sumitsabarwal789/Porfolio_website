@@ -34,11 +34,16 @@ describe("orbit ring geometry", () => {
 });
 
 describe("veilOf", () => {
-  const high: Panel = { angle: 0, arc: 20, y: -30, height: 90, kind: "glass" };
+  const high: Panel = { angle: 0, arc: 20, y: -30, height: 90, kind: "card", index: 0 };
   const low: Panel = { ...high, y: 140, height: 60 };
 
-  it("fades a panel to faint glass as it passes in front of the face", () => {
+  it("fades a card to faint glass as it passes in front of the face", () => {
     expect(veilOf(high, 0)).toBeCloseTo(VEIL.min);
+  });
+
+  it("fades a plain or gradient panel out completely, so no colour lands on the face", () => {
+    expect(veilOf({ ...high, kind: "dark" }, 0)).toBe(0);
+    expect(veilOf({ ...high, kind: "glass" }, 0)).toBe(0);
   });
 
   it("leaves it whole once it has moved off the face, and behind him", () => {

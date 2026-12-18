@@ -89,8 +89,12 @@ export function isBackFacing(panelAngle: number, spin: number): boolean {
  * centre. A panel whose top edge is above that line passes the face.
  */
 export const HEAD = { halfWidth: 80, chinLine: 45 } as const;
-/** How see-through a panel goes over the face, and over how many px it fades. */
-export const VEIL = { min: 0.16, fade: 55 } as const;
+/**
+ * How see-through a panel goes over the face: a card or screenshot to a faint
+ * glass, a plain or gradient panel (no content to keep) all the way out; and
+ * over how many px it fades.
+ */
+export const VEIL = { min: 0.16, minPlain: 0, fade: 55 } as const;
 
 /**
  * How opaque a panel is drawn once the ring has turned by spin: 1, except
@@ -107,5 +111,6 @@ export function veilOf(panel: Panel, spin: number, radius: number = RING.radius)
   const gap = Math.abs(radius * Math.sin(a)) - halfWidth;
   const t = Math.min(1, Math.max(0, (HEAD.halfWidth + VEIL.fade - gap) / VEIL.fade));
   const eased = t * t * (3 - 2 * t);
-  return 1 - (1 - VEIL.min) * eased;
+  const min = panel.kind === "glass" || panel.kind === "dark" ? VEIL.minPlain : VEIL.min;
+  return 1 - (1 - min) * eased;
 }
