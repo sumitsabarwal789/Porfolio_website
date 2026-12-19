@@ -64,7 +64,7 @@ export const PROJECTS: Project[] = [
     title: "DocBook",
     summary:
       "Busy? No problem. Online doctor consultations that make healthcare easier to reach — book, meet and follow up without the waiting room.",
-    image: "/DOC.jpg",
+    image: "/DOC.png",
     imageFit: "contain",
     tags: ["React", "Node.js", "MongoDB", "Docker"],
     liveUrl: "https://docbook-frontend-bkvm.onrender.com",
