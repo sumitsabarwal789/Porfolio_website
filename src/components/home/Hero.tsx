@@ -260,8 +260,8 @@ export function Hero() {
           <div className="orbit-note orbit-note--left hidden xl:block">
             <span className="orbit-float liquid-glass glass-card flex h-full flex-col justify-between rounded-3xl p-6 text-left">
               <span className="relative flex size-8 items-center justify-center rounded-full border border-line">
-                <span className="absolute inline-flex size-3 animate-ping rounded-full bg-signal opacity-60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-signal" />
+                <span className="absolute inline-flex size-3 animate-ping rounded-full bg-status-available opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-status-available" />
               </span>
               <span className="flex flex-col gap-2">
                 <span className="text-lg font-medium leading-tight tracking-tight text-ink">Available for work</span>

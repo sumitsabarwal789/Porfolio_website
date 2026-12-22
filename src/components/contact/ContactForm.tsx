@@ -109,7 +109,7 @@ export function ContactForm() {
       <span className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs uppercase tracking-hud text-ink-muted">
         <span className="flex items-center gap-2" aria-live="polite">
           <span
-            className={isSending ? "size-1.5 animate-pulse rounded-full bg-signal" : "size-1.5 rounded-full bg-signal"}
+            className={isSending ? "size-1.5 animate-pulse rounded-full bg-status-ready motion-reduce:animate-none" : "size-1.5 rounded-full bg-status-ready"}
             aria-hidden="true"
           />
           {isSending ? "Transmitting…" : "Ready"}

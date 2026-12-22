@@ -309,8 +309,8 @@ export function ContactCta() {
             <span
               className={
                 state === "listening"
-                  ? "size-1.5 rounded-full bg-signal shadow-glow"
-                  : "size-1.5 rounded-full bg-ink-muted"
+                  ? "size-1.5 animate-pulse rounded-full bg-status-listening shadow-glow-listening motion-reduce:animate-none"
+                  : "size-1.5 rounded-full bg-status-idle"
               }
             />
             {state === "listening" ? "Listening…" : "Idle"}

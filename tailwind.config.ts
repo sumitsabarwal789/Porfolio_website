@@ -19,6 +19,13 @@ const config: Config = {
         },
         signal: "var(--c-signal)",
         pulse: "var(--c-pulse)",
+        // status lights (values per mode in globals.css)
+        status: {
+          available: "var(--c-status-available)",
+          listening: "var(--c-status-listening)",
+          idle: "var(--c-status-idle)",
+          ready: "var(--c-status-ready)",
+        },
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
@@ -39,6 +46,7 @@ const config: Config = {
       boxShadow: {
         glow: "var(--glow-signal)",
         "glow-pulse": "var(--glow-pulse)",
+        "glow-listening": "0 0 10px var(--c-status-listening)",
       },
     },
   },

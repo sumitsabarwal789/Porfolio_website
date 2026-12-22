@@ -41,8 +41,8 @@ function StatusDot() {
   return (
     <span className="flex items-center gap-2 font-mono text-xs text-ink-muted">
       <span className="relative flex h-2 w-2" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60 motion-reduce:animate-none" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-available opacity-60 motion-reduce:animate-none" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-status-available" />
       </span>
       Available for work
     </span>

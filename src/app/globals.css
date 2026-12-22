@@ -26,6 +26,12 @@
   --c-paper: var(--c-ink);
   --c-paper-ink: var(--c-void);
 
+  /* status lights: available for work, listening, idle, ready to send */
+  --c-status-available: #4ade80;
+  --c-status-listening: #facc15;
+  --c-status-idle: #f87171;
+  --c-status-ready: var(--c-status-available);
+
   --glow-signal: 0 0 24px rgb(255 255 255 / 0.35);
   --glow-pulse: 0 0 32px rgb(115 115 115 / 0.35);
 
@@ -52,6 +58,12 @@
   --c-shade: rgb(0 0 0 / 0.35);
   --c-paper: #ffffff;
   --c-paper-ink: #0a0a0a;
+
+  /* deeper shades, to read on the pale page */
+  --c-status-available: #16a34a;
+  --c-status-listening: #ca8a04;
+  --c-status-idle: #dc2626;
+  --c-status-ready: var(--c-status-available);
 
   --glow-signal: 0 0 24px rgb(0 0 0 / 0.18);
   --glow-pulse: 0 0 32px rgb(0 0 0 / 0.12);
