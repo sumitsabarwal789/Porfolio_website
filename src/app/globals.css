@@ -3,20 +3,31 @@
 @tailwind utilities;
 
 /* Portfolio design tokens: the one place colours, glows and motion timing
-   are defined. Tailwind names in tailwind.config.ts point here. */
-:root {
+   are defined. Tailwind names in tailwind.config.ts point here. The dark
+   values also apply inside cards in light mode, which stay black. */
+:root,
+:root[data-theme="light"] :is(.glass-card, .orbit-face--glass) {
   color-scheme: dark;
 
-  --c-void: #05060a;
+  --c-void: #0a0a0a;
   --c-surface: rgb(255 255 255 / 0.04);
   --c-line: rgb(255 255 255 / 0.1);
-  --c-ink: #e8ecf5;
-  --c-ink-muted: #8a93a6;
-  --c-signal: #22d3ee;
-  --c-pulse: #8b5cf6;
+  --c-ink: #f5f5f5;
+  --c-ink-muted: #a3a3a3;
+  --c-signal: #ffffff;
+  --c-pulse: #737373;
 
-  --glow-signal: 0 0 24px rgb(34 211 238 / 0.35);
-  --glow-pulse: 0 0 32px rgb(139 92 246 / 0.35);
+  --c-line-strong: rgb(255 255 255 / 0.18);
+  --c-popover: #141414;
+  /* light caught on glass edges, and the shadow under it */
+  --c-sheen: var(--c-ink);
+  --c-shade: var(--c-void);
+  /* the project prints: paper and the ink printed on it */
+  --c-paper: var(--c-ink);
+  --c-paper-ink: var(--c-void);
+
+  --glow-signal: 0 0 24px rgb(255 255 255 / 0.35);
+  --glow-pulse: 0 0 32px rgb(115 115 115 / 0.35);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
@@ -24,9 +35,49 @@
   --dur-slow: 900ms;
 }
 
-::selection {
-  background: rgb(34 211 238 / 0.3);
+/* Light mode, from the nav's toggle: the same roles, inverted. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --c-void: #fafafa;
+  --c-surface: rgb(0 0 0 / 0.03);
+  --c-line: rgb(0 0 0 / 0.1);
+  --c-line-strong: rgb(0 0 0 / 0.2);
+  --c-ink: #0a0a0a;
+  --c-ink-muted: #525252;
+  --c-signal: #0a0a0a;
+  --c-pulse: #a3a3a3;
+  --c-popover: #ffffff;
+  --c-sheen: #ffffff;
+  --c-shade: rgb(0 0 0 / 0.35);
+  --c-paper: #ffffff;
+  --c-paper-ink: #0a0a0a;
+
+  --glow-signal: 0 0 24px rgb(0 0 0 / 0.18);
+  --glow-pulse: 0 0 32px rgb(0 0 0 / 0.12);
+}
+
+/* Cards in light mode: black, with the dark tokens above applying inside
+   them, and a soft shadow to lift them off the pale page. */
+:root[data-theme="light"] .glass-card {
+  background-color: #111111;
+  border-color: rgb(255 255 255 / 0.08);
   color: var(--c-ink);
+}
+:root[data-theme="light"] .glass-card:not(.liquid-glass) {
+  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.45);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-signal) 25%, transparent);
+  color: var(--c-ink);
+}
+
+/* Tailwind's preflight sets a { color: inherit } outside any layer, which
+   beats Astryx's layered button colours: a primary button rendered as a link
+   would take the page's light text onto its white fill. */
+a.astryx-button[data-variant="primary"] {
+  color: var(--color-on-accent);
 }
 
 /* Shared page layout: every section uses these so edges, columns and
@@ -77,18 +128,18 @@
     border: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent);
     background: linear-gradient(
       160deg,
-      color-mix(in srgb, var(--c-ink) 10%, transparent),
-      color-mix(in srgb, var(--c-ink) 3%, transparent) 45%,
+      color-mix(in srgb, var(--c-sheen) 10%, transparent),
+      color-mix(in srgb, var(--c-sheen) 3%, transparent) 45%,
       color-mix(in srgb, var(--c-signal) 6%, transparent)
     );
     backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
     -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--c-ink) 38%, transparent),
-      inset 1px 0 0 color-mix(in srgb, var(--c-ink) 12%, transparent),
-      inset 0 -1px 0 color-mix(in srgb, var(--c-void) 60%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--c-sheen) 38%, transparent),
+      inset 1px 0 0 color-mix(in srgb, var(--c-sheen) 12%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--c-shade) 60%, transparent),
       inset 0 -10px 24px -14px color-mix(in srgb, var(--c-signal) 35%, transparent),
-      0 12px 32px -12px color-mix(in srgb, var(--c-void) 80%, transparent);
+      0 12px 32px -12px color-mix(in srgb, var(--c-shade) 80%, transparent);
   }
   /* the sheen: light pooled along the top, fading out by the middle */
   .liquid-glass::before {
@@ -98,8 +149,8 @@
     z-index: -1;
     border-radius: inherit;
     background:
-      radial-gradient(120% 70% at 30% -10%, color-mix(in srgb, var(--c-ink) 16%, transparent), transparent 60%),
-      linear-gradient(to bottom, color-mix(in srgb, var(--c-ink) 6%, transparent), transparent 50%);
+      radial-gradient(120% 70% at 30% -10%, color-mix(in srgb, var(--c-sheen) 16%, transparent), transparent 60%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--c-sheen) 6%, transparent), transparent 50%);
     pointer-events: none;
   }
 
@@ -190,7 +241,7 @@
   }
   /* The avatar stands at the ring's axis: its chin at the ring's centre, so
      the ring wraps its torso, back cards passing behind and front ones in
-     front. Its dark clothes would sink into the page, so a thin cyan rim
+     front. Its dark clothes would sink into the page, so a thin white rim
      light picks out its edge. The image is opaque all the way down to the
      jacket hem (94% of its height); only the strip of jeans below it fades,
      so the ring's back cards never show through the body. */
@@ -205,6 +256,15 @@
     filter: drop-shadow(0 0 1px color-mix(in srgb, var(--c-signal) 70%, transparent))
       drop-shadow(0 0 22px color-mix(in srgb, var(--c-signal) 30%, transparent));
     mask-image: linear-gradient(to bottom, black 94%, transparent);
+  }
+  /* In light mode the accent is black, which would make the halo a dark
+     smudge: a soft grey pool instead, and a faint shadow for the rim. */
+  :root[data-theme="light"] .orbit-glow {
+    background: radial-gradient(circle at 45% 40%, var(--c-pulse), transparent 68%);
+    opacity: 0.35;
+  }
+  :root[data-theme="light"] .orbit-avatar {
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.25)) drop-shadow(0 14px 24px rgb(0 0 0 / 0.14));
   }
   .orbit-axle {
     position: absolute;
@@ -521,8 +581,8 @@
     border-radius: 2px;
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--c-ink) 90%, var(--c-signal)),
-      color-mix(in srgb, var(--c-ink) 80%, var(--c-void))
+      var(--c-paper),
+      color-mix(in srgb, var(--c-paper) 85%, var(--c-paper-ink))
     );
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 6px 16px -8px rgb(0 0 0 / 0.5);
   }
@@ -536,7 +596,7 @@
     background: repeating-linear-gradient(
       180deg,
       transparent 0 3.2%,
-      color-mix(in srgb, var(--c-void) 12%, transparent) 3.2% 3.5%
+      color-mix(in srgb, var(--c-paper-ink) 12%, transparent) 3.2% 3.5%
     );
   }
 
@@ -554,8 +614,8 @@
     flex-direction: column;
     padding: var(--folio-m);
     border-radius: 2px;
-    background: var(--c-ink);
-    color: var(--c-void);
+    background: var(--c-paper);
+    color: var(--c-paper-ink);
     cursor: default;
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.16), 0 10px 24px -10px rgb(0 0 0 / 0.62);
     transition:
@@ -589,9 +649,9 @@
     justify-content: space-between;
     gap: 0.6em;
   }
-  /* the site's heading colour is light; prints are paper */
+  /* prints are paper whatever the mode, so they keep their own text colour */
   .folio-name {
-    color: var(--c-void);
+    color: var(--c-paper-ink);
     font-family: var(--font-display), system-ui, sans-serif;
     font-size: 1.35em;
     font-weight: 600;
@@ -604,14 +664,14 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: color-mix(in srgb, var(--c-void) 55%, var(--c-ink));
+    color: color-mix(in srgb, var(--c-paper-ink) 55%, var(--c-paper));
   }
   .folio-summary {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow: hidden;
-    color: color-mix(in srgb, var(--c-void) 70%, var(--c-ink));
+    color: color-mix(in srgb, var(--c-paper-ink) 70%, var(--c-paper));
   }
   .folio-tags {
     display: flex;
@@ -621,10 +681,10 @@
   .folio-tags li {
     padding: 0.2em 0.6em;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--c-void) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c-paper-ink) 18%, transparent);
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.78em;
-    color: color-mix(in srgb, var(--c-void) 80%, var(--c-ink));
+    color: color-mix(in srgb, var(--c-paper-ink) 80%, var(--c-paper));
   }
   .folio-links {
     display: flex;
@@ -636,8 +696,8 @@
     gap: 0.35em;
     padding: 0.45em 0.9em;
     border-radius: 9999px;
-    background: var(--c-void);
-    color: var(--c-ink);
+    background: var(--c-paper-ink);
+    color: var(--c-paper);
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.78em;
     letter-spacing: 0.12em;
@@ -645,10 +705,10 @@
     transition: color var(--dur-fast), background var(--dur-fast);
   }
   .folio-link:hover {
-    color: var(--c-signal);
+    color: color-mix(in srgb, var(--c-paper) 70%, var(--c-paper-ink));
   }
   .folio-link:focus-visible {
-    outline: 2px solid var(--c-signal);
+    outline: 2px solid var(--c-paper-ink);
     outline-offset: 2px;
   }
   /* phones: prints are small, so they keep the title, tags and links */
@@ -901,7 +961,7 @@
   transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
 }
 .access-form .access-submit .astryx-button:hover {
-  background: #ffffff;
+  background: color-mix(in srgb, var(--c-ink) 85%, var(--c-void));
   box-shadow: var(--glow-signal);
 }
 .access-form .access-submit .astryx-button[aria-disabled="true"],

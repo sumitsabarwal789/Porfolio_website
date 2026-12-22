@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { GlassPanel } from "@/components/kit/GlassPanel";
 import { useMotionTier } from "@/hooks/useMotionTier";
+import { useColorMode } from "@/hooks/useColorMode";
 import { PROFILE } from "@/content/site";
 import {
   brightness,
@@ -33,8 +34,20 @@ const DOT = { min: 1, max: 2.2 };
 const BUST = 0.6;
 /** Seconds the dots take to gather when the figure first comes into view. */
 const GATHER = 1.8;
-/** Colour bands down the figure, from signal (cyan) at the top to pulse (violet) at the bottom. */
+/** Colour bands down the figure, from signal (white) at the top to pulse (grey) at the bottom. */
 const BANDS = 6;
+
+/** The figure's colour bands, read from the colour tokens where the figure sits. */
+function readBands(el: Element): string[] {
+  const styles = getComputedStyle(el);
+  const top = hexToRgb(styles.getPropertyValue("--c-signal") || "#ffffff");
+  const bottom = hexToRgb(styles.getPropertyValue("--c-pulse") || "#737373");
+  return Array.from({ length: BANDS }, (_, i) => {
+    const k = i / (BANDS - 1);
+    const c = top.map((v, j) => Math.round(v + (bottom[j] - v) * k));
+    return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+  });
+}
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.trim().replace("#", "");
@@ -44,6 +57,7 @@ function hexToRgb(hex: string): [number, number, number] {
 
 export function ContactCta() {
   const { tier, isReady } = useMotionTier();
+  const { mode } = useColorMode();
   const [state, setState] = useState<FigureState>("idle");
   const rootRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLSpanElement>(null);
@@ -129,14 +143,7 @@ export function ContactCta() {
       }
       m.particles = ps;
 
-      const styles = getComputedStyle(document.documentElement);
-      const top = hexToRgb(styles.getPropertyValue("--c-signal") || "#22d3ee");
-      const bottom = hexToRgb(styles.getPropertyValue("--c-pulse") || "#8b5cf6");
-      m.bands = Array.from({ length: BANDS }, (_, i) => {
-        const k = i / (BANDS - 1);
-        const c = top.map((v, j) => Math.round(v + (bottom[j] - v) * k));
-        return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
-      });
+      m.bands = readBands(box);
       return true;
     },
     [tier]
@@ -247,6 +254,15 @@ export function ContactCta() {
       root.removeEventListener("focusout", focusOut);
     };
   }, [setFigureState]);
+
+  // The bands follow the colour tokens: re-read them when the mode flips (a still figure is redrawn).
+  useEffect(() => {
+    const m = live.current;
+    const box = boxRef.current;
+    if (!m.bands.length || !box) return;
+    m.bands = readBands(box);
+    if (tier === "static" && m.particles.length) draw(0);
+  }, [mode, tier, draw]);
 
   // With static motion nothing loops, so redraw when the state flips: listening lights one still band.
   useEffect(() => {

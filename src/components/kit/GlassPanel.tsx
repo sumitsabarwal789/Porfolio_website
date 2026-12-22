@@ -13,7 +13,8 @@ type GlassPanelProps<T extends React.ElementType> = {
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className" | "children" | "variant">;
 
 const VARIANTS = {
-  frost: "rounded-2xl border border-line bg-surface backdrop-blur-xl",
+  // glass-card: turns black in light mode (globals.css)
+  frost: "glass-card rounded-2xl border border-line bg-surface backdrop-blur-xl",
   liquid: "liquid-glass rounded-2xl",
 } as const;
 

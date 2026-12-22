@@ -6,6 +6,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { colorModeScript } from "@/hooks/useColorMode";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -43,7 +44,12 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
       data-theme="dark"
+      // the head script may switch data-theme to the saved mode before React loads
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: colorModeScript }} />
+      </head>
       <body className="overflow-x-hidden bg-void font-display text-ink antialiased">
         <Providers>
           <Nav />

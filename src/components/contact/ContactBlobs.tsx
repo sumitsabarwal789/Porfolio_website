@@ -2,11 +2,12 @@
 
 import React, { useEffect, useRef } from "react";
 import { useMotionTier } from "@/hooks/useMotionTier";
+import { useColorMode } from "@/hooks/useColorMode";
 import { BALLS, ballAt, POINTER_R, shade, SMOOTH, surface, type Placed } from "@/components/contact/blobs";
 
 /**
  * The contact page's blobs: soft grey spheres that drift and melt into each
- * other, lit from the upper left with a faint cyan rim on their shadowed edge
+ * other, lit from the upper left with a faint white rim on their shadowed edge
  * (after the 21st.dev "Neural Access Login" by shivendra9795kumar, written
  * from scratch). One more blob follows the pointer and merges with the rest.
  * Drawn at low resolution and scaled up, which also softens the edges.
@@ -28,6 +29,8 @@ function hexToRgb(hex: string, fallback: [number, number, number]): [number, num
 
 export function ContactBlobs({ className }: { className?: string }) {
   const { tier, isReady } = useMotionTier();
+  // the rim takes the accent colour, so redraw when the mode flips
+  const { mode } = useColorMode();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -37,7 +40,7 @@ export function ContactBlobs({ className }: { className?: string }) {
     if (!ctx) return;
     const moving = tier !== "static";
     const step = SAMPLE[tier];
-    const [sr, sg, sb] = hexToRgb(getComputedStyle(document.documentElement).getPropertyValue("--c-signal"), [34, 211, 238]);
+    const [sr, sg, sb] = hexToRgb(getComputedStyle(document.documentElement).getPropertyValue("--c-signal"), [255, 255, 255]);
 
     const small = document.createElement("canvas");
     const sctx = small.getContext("2d");
@@ -144,7 +147,7 @@ export function ContactBlobs({ className }: { className?: string }) {
       window.clearTimeout(resizeTimer);
       window.removeEventListener("pointermove", onMove);
     };
-  }, [isReady, tier]);
+  }, [isReady, tier, mode]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

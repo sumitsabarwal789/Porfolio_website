@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { IconMenu2, IconMoon, IconSun, IconX } from "@tabler/icons-react";
 import { GlassPanel } from "@/components/kit/GlassPanel";
 import { NAV_ITEMS, PROFILE } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { useColorMode } from "@/hooks/useColorMode";
 
 const linkClass =
   "rounded-full px-3 py-2 text-sm text-ink-muted transition-colors duration-fast ease-out-expo hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal aria-[current=page]:text-signal";
@@ -14,6 +15,26 @@ const linkClass =
 /** Only whole routes are "current"; hash links point into a page. */
 function isCurrent(href: string, pathname: string) {
   return !href.includes("#") && href === pathname;
+}
+
+function ColorModeToggle() {
+  const { mode, toggle } = useColorMode();
+  const next = mode === "dark" ? "light" : "dark";
+  return (
+    <button
+      type="button"
+      className="rounded-full p-2 text-ink-muted transition-colors duration-fast ease-out-expo hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+      onClick={toggle}
+    >
+      {mode === "dark" ? (
+        <IconSun className="h-5 w-5" aria-hidden="true" />
+      ) : (
+        <IconMoon className="h-5 w-5" aria-hidden="true" />
+      )}
+    </button>
+  );
 }
 
 function StatusDot() {
@@ -73,8 +94,13 @@ export function Nav() {
             {links()}
           </div>
 
-          <div className="flex items-center gap-3">
-            {PROFILE.isAvailable && <StatusDot />}
+          <div className="flex items-center gap-1">
+            {PROFILE.isAvailable && (
+              <span className="mr-2">
+                <StatusDot />
+              </span>
+            )}
+            <ColorModeToggle />
             <button
               type="button"
               className="rounded-full p-2 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal sm:hidden"

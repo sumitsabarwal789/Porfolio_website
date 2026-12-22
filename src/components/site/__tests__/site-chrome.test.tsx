@@ -3,6 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { COLOR_MODE_KEY, ColorModeProvider } from "@/hooks/useColorMode";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/about" }));
 
@@ -46,6 +47,29 @@ describe("Nav", () => {
     expect(within(screen.getByTestId("nav-menu")).getAllByRole("link")).toHaveLength(5);
     await user.click(button);
     expect(screen.queryByTestId("nav-menu")).not.toBeInTheDocument();
+  });
+
+  it("switches between dark and light mode and remembers the choice", async () => {
+    const user = userEvent.setup();
+    localStorage.clear();
+    render(
+      <ColorModeProvider>{() => <Nav />}</ColorModeProvider>
+    );
+    await user.click(screen.getByRole("button", { name: "Switch to light mode" }));
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    expect(localStorage.getItem(COLOR_MODE_KEY)).toBe("light");
+    await user.click(screen.getByRole("button", { name: "Switch to dark mode" }));
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(localStorage.getItem(COLOR_MODE_KEY)).toBe("dark");
+  });
+
+  it("starts in the mode the visitor chose last time", () => {
+    localStorage.setItem(COLOR_MODE_KEY, "light");
+    render(
+      <ColorModeProvider>{() => <Nav />}</ColorModeProvider>
+    );
+    expect(screen.getByRole("button", { name: "Switch to dark mode" })).toBeInTheDocument();
+    localStorage.clear();
   });
 });
 

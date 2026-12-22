@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import createGlobe from "cobe";
 import { useMotionTier } from "@/hooks/useMotionTier";
+import { useColorMode } from "@/hooks/useColorMode";
 import { tokenRgb } from "@/lib/tokens";
 import { webglSupport } from "@/lib/webgl";
 
@@ -15,6 +16,7 @@ export function Globe({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { tier } = useMotionTier();
   const isMoving = tier !== "static";
+  const { mode } = useColorMode();
   // Without WebGL (or if cobe fails to start) show a still disc instead of crashing the page.
   const [hasFailed, setHasFailed] = useState(false);
 
@@ -34,6 +36,9 @@ export function Globe({ className }: { className?: string }) {
     // Start facing India (cobe's location-to-angle formula).
     let phi = Math.PI - ((HOME[1] * Math.PI) / 180 - Math.PI / 2);
     let globe: ReturnType<typeof createGlobe>;
+    // Dark when its surroundings are: the page in dark mode, or a black card in light mode.
+    const [vr, vg, vb] = tokenRgb("--c-void", [0, 0, 0], canvas);
+    const isDark = 0.2126 * vr + 0.7152 * vg + 0.0722 * vb < 0.5;
     try {
       globe = createGlobe(canvas, {
       devicePixelRatio: 2,
@@ -41,13 +46,13 @@ export function Globe({ className }: { className?: string }) {
       height: width * 2,
       phi,
       theta: 0.3,
-      dark: 1,
+      dark: isDark ? 1 : 0,
       diffuse: 1.2,
       mapSamples: 16000,
-      mapBrightness: 4,
-      baseColor: [0.25, 0.27, 0.33],
-      markerColor: tokenRgb("--c-signal", [0.13, 0.83, 0.93]),
-      glowColor: tokenRgb("--c-pulse", [0.55, 0.36, 0.96]),
+      mapBrightness: isDark ? 4 : 6,
+      baseColor: isDark ? [0.25, 0.27, 0.33] : [1, 1, 1],
+      markerColor: tokenRgb("--c-signal", [1, 1, 1], canvas),
+      glowColor: isDark ? tokenRgb("--c-pulse", [0.45, 0.45, 0.45], canvas) : [0.9, 0.9, 0.9],
       markers: [{ location: HOME, size: 0.08 }],
       onRender: (state) => {
         state.phi = phi;
@@ -65,7 +70,7 @@ export function Globe({ className }: { className?: string }) {
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
-  }, [isMoving]);
+  }, [isMoving, mode]);
 
   if (hasFailed) {
     return (

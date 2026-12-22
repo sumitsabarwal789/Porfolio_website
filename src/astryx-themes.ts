@@ -13,6 +13,4 @@ export type ThemeSlug = keyof typeof themes;
 
 export const defaultThemeSlug: keyof typeof themes = "portfolio";
 
-export const themeModes: Partial<Record<keyof typeof themes, 'light' | 'dark'>> = {
-  "portfolio": "dark",
-};
+export const themeModes: Partial<Record<keyof typeof themes, 'light' | 'dark'>> = {};

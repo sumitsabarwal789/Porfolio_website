@@ -3,6 +3,6 @@ export default {
   type: "theme",
   name: "portfolio",
   displayName: "Portfolio",
-  description: "Near-black, cyan and violet; dark only.",
+  description: "Black, white and grey; light and dark.",
   maintained: false,
 };
