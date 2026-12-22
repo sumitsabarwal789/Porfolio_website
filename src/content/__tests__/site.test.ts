@@ -49,7 +49,7 @@ describe("PROJECTS", () => {
     ]);
     expect(PROJECTS.map((p) => [p.image, p.imageFit])).toEqual([
       ["/PMC.png", "cover"],
-      ["/DOC.jpg", "contain"],
+      ["/DOC.png", "contain"],
     ]);
   });
 
