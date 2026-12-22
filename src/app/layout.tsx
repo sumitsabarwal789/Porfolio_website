@@ -44,6 +44,8 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
       data-theme="dark"
+      // tells Next.js to drop globals.css's smooth scrolling while it changes route
+      data-scroll-behavior="smooth"
       // the head script may switch data-theme to the saved mode before React loads
       suppressHydrationWarning
     >

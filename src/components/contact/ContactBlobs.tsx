@@ -110,15 +110,26 @@ export function ContactBlobs({ className }: { className?: string }) {
       ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
     };
 
+    // asleep while scrolled off screen (phones, where the form sits below it)
+    let visible = true;
     const loop = (now: number) => {
       if (!start) start = now;
       draw((now - start) / 1000);
-      raf = requestAnimationFrame(loop);
+      raf = visible ? requestAnimationFrame(loop) : 0;
     };
 
     resize();
     if (moving) raf = requestAnimationFrame(loop);
     else draw(0);
+
+    const io =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible && moving && !raf) raf = requestAnimationFrame(loop);
+          });
+    io?.observe(canvas);
 
     let resizeTimer = 0;
     const ro = new ResizeObserver(() => {
@@ -143,6 +154,7 @@ export function ContactBlobs({ className }: { className?: string }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      io?.disconnect();
       ro.disconnect();
       window.clearTimeout(resizeTimer);
       window.removeEventListener("pointermove", onMove);

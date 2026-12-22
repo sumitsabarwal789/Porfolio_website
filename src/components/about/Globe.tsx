@@ -66,7 +66,14 @@ export function Globe({ className }: { className?: string }) {
       setHasFailed(true);
       return;
     }
+    // Stop drawing while the globe is off screen; it costs a WebGL frame every refresh.
+    const io =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => globe.toggle(entry.isIntersecting));
+    io?.observe(canvas);
     return () => {
+      io?.disconnect();
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
