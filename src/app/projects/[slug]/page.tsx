@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Button } from "@astryxdesign/core/Button";
 import { GlassPanel } from "@/components/kit/GlassPanel";
+import { DatabaseSection } from "@/components/projects/DatabaseSection";
 import { PROJECTS } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,7 +27,7 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) notFound();
-  const { problem, solution, decisions } = project.caseStudy;
+  const { problem, solution, decisions, database } = project.caseStudy;
 
   return (
     <article className="section-container pt-32 pb-24">
@@ -85,6 +86,8 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <DatabaseSection title={project.title} database={database} headingClassName={sectionTitle} />
 
       <div className="section-top flex flex-wrap gap-3">
         <Button href="/#projects" variant="secondary" size="lg" label="All projects" />

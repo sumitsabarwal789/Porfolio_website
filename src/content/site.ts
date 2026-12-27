@@ -1,3 +1,5 @@
+import { CITEVAULT_DB, DOCBOOK_DB, PRINTMYCASE_DB, type DatabaseStory } from "./databases";
+
 // All site copy and links live here; every section reads from this module.
 
 export type Project = {
@@ -18,6 +20,7 @@ export type CaseStudy = {
   solution: string;
   /** The parts that took engineering, each with what was done about it. */
   decisions: { title: string; body: string }[];
+  database: DatabaseStory;
 };
 
 export type SkillGroupId = "frontend" | "backend" | "infra" | "soft";
@@ -69,6 +72,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://cite-vault.vercel.app",
     repoUrl: "https://github.com/sumitsabarwal789/CiteVault",
     caseStudy: {
+      database: CITEVAULT_DB,
       problem:
         "AI answers about a document are hard to trust when you can't see where they came from. Checking one means searching the whole file yourself.",
       solution:
@@ -112,6 +116,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://docbook-frontend-bkvm.onrender.com",
     repoUrl: "https://github.com/sumitsabarwal789/MERN_Projects2/tree/main/docBook",
     caseStudy: {
+      database: DOCBOOK_DB,
       problem:
         "Seeing a doctor often means travelling and waiting for a conversation that could have happened from home.",
       solution:
@@ -147,6 +152,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://print-my-case.vercel.app/",
     repoUrl: "https://github.com/sumitsabarwal789/PrintMyCase",
     caseStudy: {
+      database: PRINTMYCASE_DB,
       problem:
         "Ordering a custom case is a leap of faith if you can't see how your photo will sit on the phone.",
       solution:
