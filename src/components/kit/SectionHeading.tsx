@@ -15,7 +15,7 @@ export function SectionHeading({ id, eyebrow, title }: SectionHeadingProps) {
       </p>
       <h2
         id={id}
-        className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-6xl"
+        className="chrome-text font-display text-4xl font-bold uppercase leading-none tracking-tight text-ink md:text-5xl lg:text-6xl"
       >
         {title}
       </h2>

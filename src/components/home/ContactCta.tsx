@@ -283,10 +283,10 @@ export function ContactCta() {
           <p className="font-mono text-xs uppercase tracking-hud text-signal">03 / Contact</p>
           <h2
             id="contact-cta-title"
-            className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl"
+            className="font-display text-4xl font-bold uppercase leading-none tracking-tight text-ink md:text-5xl"
           >
-            Got an idea?{" "}
-            <span className="block font-serif font-normal italic text-ink-muted">
+            <span className="chrome-text">Got an idea?</span>{" "}
+            <span className="block text-ink-muted">
               Let&apos;s build it together<span className="text-signal">.</span>
             </span>
           </h2>

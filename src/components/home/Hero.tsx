@@ -61,7 +61,7 @@ function PanelFace({ panel }: { panel: Panel }) {
             <CardIcon size={15} stroke={2} />
           </span>
           <span className="flex flex-col gap-1 whitespace-nowrap">
-            <span className="text-lg font-medium leading-none tracking-tight text-ink">{title}</span>
+            <span className="text-base font-bold uppercase leading-none tracking-tight text-ink">{title}</span>
             <span className="text-xs leading-none text-ink-muted">{note}</span>
           </span>
         </span>
@@ -204,10 +204,10 @@ export function Hero() {
           id="hero-title"
           ref={headingRef}
           tabIndex={-1}
-          className="text-balance font-display text-5xl font-semibold tracking-tight text-ink outline-none sm:text-6xl lg:text-7xl"
+          className="text-balance font-display text-4xl font-bold uppercase leading-none tracking-tight text-ink outline-none sm:text-6xl lg:text-7xl"
         >
-          <span className="block">{PROFILE.name}</span>{" "}
-          <span className="block font-serif font-normal italic text-ink-muted">
+          <span className="chrome-text chrome-glint block">{PROFILE.name}</span>{" "}
+          <span className="block text-ink-muted">
             builds for the web<span className="text-signal">.</span>
           </span>
         </h1>
@@ -267,8 +267,8 @@ export function Hero() {
                 <span className="relative inline-flex size-2 rounded-full bg-status-available" />
               </span>
               <span className="flex flex-col gap-2">
-                <span className="text-lg font-medium leading-tight tracking-tight text-ink">Available for work</span>
-                <span className="text-sm text-ink-muted">{PROFILE.location}</span>
+                <span className="text-base font-bold uppercase leading-tight tracking-tight text-ink">Available for work</span>
+                <span className="font-mono text-xs text-ink-muted">{PROFILE.location}</span>
               </span>
             </span>
           </div>
@@ -288,10 +288,10 @@ export function Hero() {
                 ))}
               </span>
               <span className="flex flex-col gap-2">
-                <span className="text-lg font-medium leading-tight tracking-tight text-ink">
+                <span className="text-base font-bold uppercase leading-tight tracking-tight text-ink">
                   {PROJECTS.length} projects live
                 </span>
-                <span className="text-sm text-ink-muted">{PROJECT_TITLES}</span>
+                <span className="font-mono text-xs text-ink-muted">{PROJECT_TITLES}</span>
               </span>
             </span>
           </div>

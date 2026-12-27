@@ -86,14 +86,39 @@ export const LIGHT = (() => {
   return { x: v[0] / l, y: v[1] / l, z: v[2] / l };
 })();
 
+/** What polished metal reflects, by how far down its surface faces (-1 up, 1 down): sky, a dark horizon, lit ground. */
+const REFLECTION: [number, number][] = [
+  [-1, 0.5],
+  [-0.6, 1],
+  [-0.15, 0.66],
+  [0.04, 0.1],
+  [0.3, 0.28],
+  [0.68, 0.82],
+  [1, 0.35],
+];
+
+/** Brightness (0..1) of the chrome reflection at `u`, eased between the stops. */
+export function reflect(u: number): number {
+  const v = Math.min(1, Math.max(-1, u));
+  for (let i = 1; i < REFLECTION.length; i++) {
+    const [b, bl] = REFLECTION[i];
+    if (v > b) continue;
+    const [a, al] = REFLECTION[i - 1];
+    const t = (v - a) / (b - a);
+    return al + (bl - al) * t * t * (3 - 2 * t);
+  }
+  return REFLECTION[REFLECTION.length - 1][1];
+}
+
 /**
  * How a point is drawn: how opaque (a soft edge `edge` pixels wide), how
  * bright (0..1: matte light, a soft highlight, deep shadow) and how much rim
- * light it catches on its shadowed edge (0..1).
+ * light it catches on its shadowed edge (0..1). `chrome` is its brightness as
+ * polished metal: the reflection, tilted and bowed round the sphere, with the same highlight.
  */
 export function shade(s: { d: number; gx: number; gy: number; rho: number }, edge = 1.2) {
   const alpha = Math.min(1, Math.max(0, 0.5 - s.d / edge));
-  if (alpha === 0) return { alpha, lum: 0, rim: 0 };
+  if (alpha === 0) return { alpha, lum: 0, rim: 0, chrome: 0 };
   // lit as a sphere of radius rho, whose surface this point sits on
   const inward = Math.min(s.rho, Math.max(0, -s.d));
   const dist = s.rho - inward; // how far from the sphere's centre, in the plane
@@ -106,5 +131,6 @@ export function shade(s: { d: number; gx: number; gy: number; rho: number }, edg
   const spec = Math.pow(Math.max(0, (n.x * hx + n.y * hy + n.z * hz) / hl), 24);
   const lum = Math.min(1, 0.05 + diffuse * 0.75 + spec * 0.35);
   const rim = Math.pow(1 - n.z, 3) * Math.max(0, -(n.x * LIGHT.x + n.y * LIGHT.y) / Math.hypot(LIGHT.x, LIGHT.y));
-  return { alpha, lum, rim };
+  const chrome = Math.min(1, reflect(n.y + n.x * 0.28 + 0.12 - (1 - n.z) * 0.45) * 0.9 + spec * 0.4);
+  return { alpha, lum, rim, chrome };
 }

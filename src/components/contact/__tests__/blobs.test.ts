@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, BALLS, shade, surface, type Placed } from "@/components/contact/blobs";
+import { ballAt, BALLS, reflect, shade, surface, type Placed } from "@/components/contact/blobs";
 
 describe("surface", () => {
   const one: Placed[] = [{ x: 0, y: 0, r: 10 }];
@@ -59,5 +59,20 @@ describe("ballAt", () => {
     }
     const a = ballAt(BALLS[0], 0), b = ballAt(BALLS[0], 4);
     expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(0.005);
+  });
+});
+
+describe("chrome reflection", () => {
+  it("has a bright sky and ground with a dark horizon between them", () => {
+    expect(reflect(-0.6)).toBeGreaterThan(0.9);
+    expect(reflect(0.04)).toBeLessThan(0.2);
+    expect(reflect(0.68)).toBeGreaterThan(0.7);
+  });
+
+  it("stays between 0 and 1, even past the ends", () => {
+    for (let u = -1.5; u <= 1.5; u += 0.05) {
+      expect(reflect(u)).toBeGreaterThanOrEqual(0);
+      expect(reflect(u)).toBeLessThanOrEqual(1);
+    }
   });
 });

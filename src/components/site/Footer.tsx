@@ -14,7 +14,7 @@ const ICONS: Record<SocialLink["icon"], React.ComponentType<{ className?: string
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="chrome-rule border-t">
       <div className="section-container flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
         <p className="font-mono text-xs text-ink-muted">
           © {new Date().getFullYear()} {PROFILE.name}

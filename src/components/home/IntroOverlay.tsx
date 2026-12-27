@@ -43,12 +43,13 @@ export function IntroOverlay({ name, onDone }: IntroOverlayProps) {
         Initialising
       </p>
       <p
-        className="font-display text-4xl font-semibold tracking-tight text-ink md:text-6xl"
+        className="font-display text-4xl font-bold uppercase tracking-tight text-ink md:text-6xl"
         aria-label={name}
       >
         {letters.map((ch, i) => (
           <motion.span
             key={i}
+            className="chrome-text"
             aria-hidden="true"
             initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}

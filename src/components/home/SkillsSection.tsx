@@ -28,12 +28,12 @@ export function SkillsSection() {
               className="flex flex-col gap-5 p-6 transition-shadow duration-base ease-out-expo hover:shadow-glow"
             >
               <header className="flex items-start gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-signal to-pulse text-void">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl chrome-metal">
                   <GroupIcon size={22} stroke={1.75} aria-hidden="true" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="flex items-baseline justify-between gap-3">
-                    <h3 id={`skills-${group.id}`} className="font-display text-xl font-semibold tracking-tight text-ink">
+                    <h3 id={`skills-${group.id}`} className="font-display text-xl font-bold uppercase tracking-tight text-ink">
                       {group.label}
                     </h3>
                     <span className="shrink-0 font-mono text-xs text-ink-muted">
@@ -48,7 +48,7 @@ export function SkillsSection() {
                 {group.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-full border border-line bg-void px-3 py-1.5 text-sm text-ink transition-colors duration-fast hover:border-signal hover:text-signal"
+                    className="rounded-full chrome-chip border px-3 py-1.5 font-mono text-sm text-ink transition-colors duration-fast hover:text-signal"
                   >
                     {skill}
                   </li>

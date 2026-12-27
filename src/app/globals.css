@@ -9,16 +9,33 @@
 :root[data-theme="light"] :is(.glass-card, .orbit-face--glass) {
   color-scheme: dark;
 
-  --c-void: #0a0a0a;
-  --c-surface: rgb(255 255 255 / 0.04);
-  --c-line: rgb(255 255 255 / 0.1);
-  --c-ink: #f5f5f5;
-  --c-ink-muted: #a3a3a3;
-  --c-signal: #ffffff;
-  --c-pulse: #737373;
+  --c-void: #090a0c;
+  --c-surface: rgb(214 226 238 / 0.05);
+  --c-line: rgb(214 226 238 / 0.12);
+  --c-ink: #f2f5f8;
+  --c-ink-muted: #a2abb6;
+  --c-signal: #eef3f8;
+  --c-pulse: #76818d;
 
-  --c-line-strong: rgb(255 255 255 / 0.18);
-  --c-popover: #141414;
+  --c-line-strong: rgb(214 226 238 / 0.22);
+  --c-popover: #14171a;
+
+  /* chrome: a bright sky, a hard horizon and light thrown back up from below.
+     text: large headings. metal: solid parts (buttons, icon tiles), the same
+     silver in both modes, with --c-on-metal on it. edge: a card's rim. */
+  --chrome-text: linear-gradient(180deg, #ffffff 8%, #b4c0cc 38%, #5a6672 54%, #ffffff 58%, #cdd6df 76%, #7c8894 100%);
+  --chrome-metal: linear-gradient(180deg, #ffffff 0%, #e6ebf0 49%, #b3bdc8 51%, #d5dce3 80%, #ffffff 100%);
+  --chrome-edge: linear-gradient(135deg, #ffffff, #5a6672 16%, #2b3138 32%, #aeb9c5 50%, #3a424c 64%, #dfe6ed 82%, #5a6672);
+  /* plate: dark brushed steel, for cards and panels with text on them (its
+     brightest band still leaves muted text readable). bar: the nav. */
+  --chrome-brush: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.028) 0 1px, transparent 1px 3px, rgb(0 0 0 / 0.05) 3px 4px);
+  --chrome-plate: var(--chrome-brush), linear-gradient(118deg, #15181c, #2d343c 16%, #15181c 34%, #333a43 52%, #171b1f 68%, #2a3038 86%, #121518);
+  --chrome-bar: linear-gradient(180deg, #4a535e 0%, #2f363e 47%, #14171b 52%, #20252b 82%, #3a424c 100%);
+  --chrome-chip: linear-gradient(180deg, #343b44, #1a1e23 48%, #0d0f12 52%, #1d2227);
+  --chrome-bevel: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -1px 0 rgb(0 0 0 / 0.6);
+  --chrome-glint: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.95) 50%, transparent 58%);
+  /* the metal's shade sits low, clear of the label or icon on it */
+  --c-on-metal: #0b0d10;
   /* light caught on glass edges, and the shadow under it */
   --c-sheen: var(--c-ink);
   --c-shade: var(--c-void);
@@ -32,8 +49,8 @@
   --c-status-idle: #f87171;
   --c-status-ready: var(--c-status-available);
 
-  --glow-signal: 0 0 24px rgb(255 255 255 / 0.35);
-  --glow-pulse: 0 0 32px rgb(115 115 115 / 0.35);
+  --glow-signal: 0 0 24px rgb(214 226 238 / 0.35);
+  --glow-pulse: 0 0 32px rgb(118 129 141 / 0.35);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
@@ -45,19 +62,24 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --c-void: #fafafa;
-  --c-surface: rgb(0 0 0 / 0.03);
-  --c-line: rgb(0 0 0 / 0.1);
-  --c-line-strong: rgb(0 0 0 / 0.2);
-  --c-ink: #0a0a0a;
-  --c-ink-muted: #525252;
-  --c-signal: #0a0a0a;
-  --c-pulse: #a3a3a3;
+  --c-void: #eef1f4;
+  --c-surface: rgb(11 13 16 / 0.03);
+  --c-line: rgb(11 13 16 / 0.12);
+  --c-line-strong: rgb(11 13 16 / 0.22);
+  --c-ink: #0b0d10;
+  --c-ink-muted: #4d5661;
+  --c-signal: #0b0d10;
+  --c-pulse: #98a3af;
   --c-popover: #ffffff;
   --c-sheen: #ffffff;
   --c-shade: rgb(0 0 0 / 0.35);
   --c-paper: #ffffff;
-  --c-paper-ink: #0a0a0a;
+  --c-paper-ink: #0b0d10;
+  /* dark steel, to read on the pale page */
+  --chrome-text: linear-gradient(180deg, #3c4650 5%, #6b7784 40%, #0b0d10 54%, #5f6a78 58%, #39424c 78%, #14181d 100%);
+  --chrome-bar: linear-gradient(180deg, #ffffff 0%, #e6ebf0 47%, #c6ced7 52%, #dbe1e7 82%, #ffffff 100%);
+  /* steel, not white: a white glint would wash the dark letters out */
+  --chrome-glint: linear-gradient(105deg, transparent 42%, rgb(118 129 141 / 0.9) 50%, transparent 58%);
 
   /* deeper shades, to read on the pale page */
   --c-status-available: #16a34a;
@@ -72,12 +94,72 @@
 /* Cards in light mode: black, with the dark tokens above applying inside
    them, and a soft shadow to lift them off the pale page. */
 :root[data-theme="light"] .glass-card {
-  background-color: #111111;
-  border-color: rgb(255 255 255 / 0.08);
+  background-color: #111417;
   color: var(--c-ink);
 }
-:root[data-theme="light"] .glass-card:not(.liquid-glass) {
-  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.45);
+
+/* Chrome headings: large text only, since the horizon line dims mid-letter. The
+   padding keeps descenders inside the painted box; the margin takes it back. */
+.chrome-text {
+  background-image: var(--chrome-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+/* Solid polished metal: icon tiles, dots and the timeline's beads. */
+.chrome-metal {
+  background-image: var(--chrome-metal);
+  color: var(--c-on-metal);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+/* Small machined pills (the skills). */
+.chrome-chip {
+  background-image: var(--chrome-chip);
+  border-color: #56616d;
+  box-shadow: var(--chrome-bevel);
+}
+/* On a steel plate the heading's dark band has to be lighter to stay readable. */
+.glass-card .chrome-text {
+  --chrome-text: linear-gradient(180deg, #ffffff 10%, #c9d3dd 40%, #8d99a6 54%, #ffffff 58%, #cdd6df 78%, #a2abb6 100%);
+}
+/* A glint that crosses the home headline now and then. */
+@media (prefers-reduced-motion: no-preference) {
+  .chrome-glint {
+    background-image: var(--chrome-glint), var(--chrome-text);
+    background-size: 300% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    animation: chrome-glint 7s ease-in-out 2s infinite both;
+  }
+}
+@keyframes chrome-glint {
+  0% { background-position: 120% 0, 0 0; }
+  35%, 100% { background-position: -20% 0, 0 0; }
+}
+/* A thin rule of light, brightest in the middle. */
+.chrome-rule {
+  border-image: linear-gradient(90deg, transparent, var(--c-pulse) 25%, var(--c-signal) 50%, var(--c-pulse) 75%, transparent) 1;
+}
+/* The open phone menu is tall: a plain dark fade behind its links. */
+:root:not([data-theme="light"]) .nav-glass[data-open] {
+  background: linear-gradient(180deg, #2f363e, #14171b);
+}
+/* Every card's rim: the border box is painted chrome under an opaque fill. */
+.glass-card:not(.liquid-glass) {
+  border-color: transparent;
+  background-image: var(--chrome-plate), var(--chrome-edge);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  box-shadow: var(--chrome-bevel), 0 24px 48px -28px rgb(0 0 0 / 0.7);
+}
+/* Windows high contrast drops gradients: show plain text instead. */
+@media (forced-colors: active) {
+  .chrome-text {
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 /* In-page links (the nav's Projects and Skills) glide instead of jumping. */
@@ -96,7 +178,10 @@
    beats Astryx's layered button colours: a primary button rendered as a link
    would take the page's light text onto its white fill. */
 a.astryx-button[data-variant="primary"] {
-  color: var(--color-on-accent);
+  color: var(--c-on-metal);
+}
+a.astryx-button[data-variant="secondary"] {
+  color: #f2f5f8;
 }
 
 /* Shared page layout: every section uses these so edges, columns and
@@ -144,7 +229,7 @@ a.astryx-button[data-variant="primary"] {
   .liquid-glass {
     position: relative;
     isolation: isolate;
-    border: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c-ink) 20%, transparent);
     background: linear-gradient(
       160deg,
       color-mix(in srgb, var(--c-sheen) 10%, transparent),
@@ -154,7 +239,7 @@ a.astryx-button[data-variant="primary"] {
     backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
     -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.1);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--c-sheen) 38%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--c-sheen) 65%, transparent),
       inset 1px 0 0 color-mix(in srgb, var(--c-sheen) 12%, transparent),
       inset 0 -1px 0 color-mix(in srgb, var(--c-shade) 60%, transparent),
       inset 0 -10px 24px -14px color-mix(in srgb, var(--c-signal) 35%, transparent),
@@ -173,19 +258,12 @@ a.astryx-button[data-variant="primary"] {
     pointer-events: none;
   }
 
-  /* The nav's glass on small screens: there it covers bright content (the
-     projects folder, the hero), so the clear glass gets a dark base and a
-     stronger blur to keep the links readable. Desktop keeps the clear glass. */
-  @media (max-width: 639px) {
-    .nav-glass {
-      background-color: color-mix(in srgb, var(--c-void) 72%, transparent);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-    }
-    /* the open menu is read, not glanced at: nearly solid */
-    .nav-glass[data-open] {
-      background-color: color-mix(in srgb, var(--c-void) 92%, transparent);
-    }
+  /* The nav is a solid polished bar, so its text reads over anything. */
+  .nav-glass {
+    background: var(--chrome-bar);
+    border-color: color-mix(in srgb, var(--c-pulse) 75%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
@@ -349,13 +427,8 @@ a.astryx-button[data-variant="primary"] {
     opacity: var(--veil, 1);
   }
   .orbit-face--glass {
-    background: linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--c-ink) 9%, var(--c-void)),
-      color-mix(in srgb, var(--c-ink) 15%, var(--c-void)) 42%,
-      color-mix(in srgb, var(--c-ink) 6%, var(--c-void))
-    );
-    box-shadow: inset 0 0 0 1px var(--c-line);
+    background: linear-gradient(100deg, #1b1f24, #3a424c 40%, #14171b 72%, #2a3038);
+    box-shadow: inset 0 0 0 1px #76818d;
   }
   .orbit-face--tile {
     background-color: var(--c-void);
@@ -373,7 +446,7 @@ a.astryx-button[data-variant="primary"] {
     );
   }
   .orbit-icon {
-    background: linear-gradient(150deg, var(--c-signal), var(--c-pulse));
+    background: var(--chrome-metal);
   }
   /* Panels turned away show their plain back. !important beats the screenshot
      set inline on tiles, which would otherwise show mirrored. */
@@ -390,9 +463,10 @@ a.astryx-button[data-variant="primary"] {
     position: absolute;
   }
   /* The notes float, so a backdrop blur under them would be recomputed every
-     frame: a near-solid base gives the same frosted look for free. */
+     frame: a solid steel plate costs nothing. */
   .orbit-note .liquid-glass {
-    background-color: color-mix(in srgb, var(--c-void) 82%, transparent);
+    background: var(--chrome-plate);
+    border-color: #76818d;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -588,13 +662,7 @@ a.astryx-button[data-variant="primary"] {
     inset: 0;
     z-index: 1;
     border-radius: 3px 11px 11px 3px;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--c-signal) 30%, var(--c-void)),
-      color-mix(in srgb, var(--c-signal) 12%, var(--c-void)) 34%,
-      color-mix(in srgb, var(--c-signal) 6%, var(--c-void)) 70%,
-      color-mix(in srgb, var(--c-signal) 32%, var(--c-void))
-    );
+    background: var(--chrome-brush), linear-gradient(118deg, #76818d, #2b3138 18%, #98a4b1 38%, #2f363e 58%, #aeb9c5 78%, #3a424c);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--c-signal) 40%, transparent),
       0 40px 80px -30px rgb(0 0 0 / 0.8);
@@ -695,8 +763,9 @@ a.astryx-button[data-variant="primary"] {
   .folio-name {
     color: var(--c-paper-ink);
     font-family: var(--font-display), system-ui, sans-serif;
-    font-size: 1.35em;
-    font-weight: 600;
+    font-size: 1.2em;
+    font-weight: 700;
+    text-transform: uppercase;
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
@@ -994,8 +1063,8 @@ a.astryx-button[data-variant="primary"] {
   height: 3.25rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--c-ink);
-  color: var(--c-void);
+  background: var(--chrome-metal);
+  color: var(--c-on-metal);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -1003,7 +1072,8 @@ a.astryx-button[data-variant="primary"] {
   transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
 }
 .access-form .access-submit .astryx-button:hover {
-  background: color-mix(in srgb, var(--c-ink) 85%, var(--c-void));
+  background: var(--chrome-metal);
+  filter: brightness(1.06);
   box-shadow: var(--glow-signal);
 }
 .access-form .access-submit .astryx-button[aria-disabled="true"],

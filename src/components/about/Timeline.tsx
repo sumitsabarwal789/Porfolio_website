@@ -26,7 +26,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
           transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
         >
           <span
-            className="absolute -left-8 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full border border-signal bg-void shadow-glow"
+            className="absolute -left-8 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full border border-pulse chrome-metal shadow-glow"
             aria-hidden="true"
           />
           <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-hud text-signal">
@@ -37,7 +37,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
               </span>
             )}
           </p>
-          <h2 className="mt-2 font-display text-xl font-semibold text-ink">{entry.title}</h2>
+          <h2 className="mt-2 font-display text-xl font-bold uppercase tracking-tight text-ink">{entry.title}</h2>
           <p className="mt-1 max-w-prose text-ink-muted">{entry.body}</p>
         </motion.li>
       ))}

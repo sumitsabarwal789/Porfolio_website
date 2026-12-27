@@ -6,8 +6,8 @@ import { useColorMode } from "@/hooks/useColorMode";
 import { BALLS, ballAt, POINTER_R, shade, SMOOTH, surface, type Placed } from "@/components/contact/blobs";
 
 /**
- * The contact page's blobs: soft grey spheres that drift and melt into each
- * other, lit from the upper left with a faint white rim on their shadowed edge
+ * The contact page's blobs: liquid chrome spheres that drift and melt into each
+ * other, lit from the upper left with a faint light rim on their shadowed edge
  * (after the 21st.dev "Neural Access Login" by shivendra9795kumar, written
  * from scratch). One more blob follows the pointer and merges with the rest.
  * Drawn at low resolution and scaled up, which also softens the edges.
@@ -16,7 +16,7 @@ import { BALLS, ballAt, POINTER_R, shade, SMOOTH, surface, type Placed } from "@
 
 /** Canvas pixels per field sample: higher is cheaper and softer. */
 const SAMPLE = { full: 3, lite: 4, static: 3 } as const;
-/** Base and highlight greys of the blobs, 0..255. */
+/** Darkest and brightest steel of the blobs, 0..255. */
 const DARK = 18;
 const LIGHT_GREY = 228;
 
@@ -94,11 +94,11 @@ export function ContactBlobs({ className }: { className?: string }) {
             continue;
           }
           const s = shade(sf);
-          const grey = DARK + (LIGHT_GREY - DARK) * s.lum;
-          const rim = s.rim * 0.55;
-          data[i] = Math.min(255, grey + sr * rim);
+          const grey = DARK + (LIGHT_GREY - DARK) * s.chrome;
+          const rim = s.rim * 0.3;
+          data[i] = Math.min(255, grey * 0.95 + sr * rim);
           data[i + 1] = Math.min(255, grey + sg * rim);
-          data[i + 2] = Math.min(255, grey + 6 + sb * rim);
+          data[i + 2] = Math.min(255, grey * 1.04 + 6 + sb * rim);
           data[i + 3] = Math.round(s.alpha * 255);
         }
       }
