@@ -110,6 +110,7 @@ export const PROJECTS: Project[] = [
     imageFit: "contain",
     tags: ["React", "Node.js", "MongoDB", "WebRTC"],
     liveUrl: "https://docbook-frontend-bkvm.onrender.com",
+    repoUrl: "https://github.com/sumitsabarwal789/MERN_Projects2/tree/main/docBook",
     caseStudy: {
       problem:
         "Seeing a doctor often means travelling and waiting for a conversation that could have happened from home.",
