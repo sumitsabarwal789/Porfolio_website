@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Button } from "@astryxdesign/core/Button";
 import { GlassPanel } from "@/components/kit/GlassPanel";
 import { Globe } from "@/components/about/Globe";
 import { Timeline } from "@/components/about/Timeline";
@@ -17,6 +18,9 @@ export default function About() {
           About
         </h1>
         <p className="max-w-2xl text-lg text-ink-muted md:text-xl">{PROFILE.about}</p>
+        <span className="flex pt-2">
+          <Button href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" label="View résumé" />
+        </span>
       </header>
 
       <div className="section-grid lg:grid-cols-[3fr_2fr] lg:items-start">

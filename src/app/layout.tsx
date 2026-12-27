@@ -21,8 +21,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // makes the link-preview image's address absolute
+  metadataBase: new URL("https://my-porfolio-website-lilac-five.vercel.app"),
   title: "Sumit Singh — Software Engineer",
-  description: "Sumit Singh — software engineer building full-stack web apps.",
+  description: "Full-stack TypeScript developer. See CiteVault, DocBook and PrintMyCase, and how they were built.",
+  openGraph: { type: "website", siteName: "Sumit Singh" },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/favicon.png",
   },

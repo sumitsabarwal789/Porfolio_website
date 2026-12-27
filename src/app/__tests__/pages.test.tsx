@@ -1,6 +1,7 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
-import { TIMELINE } from "@/content/site";
+import { PROJECTS, TIMELINE } from "@/content/site";
 
 vi.mock("@/hooks/useMotionTier", () => ({
   useMotionTier: () => ({ tier: "static", isReady: true }),
@@ -18,6 +19,7 @@ vi.mock("@/components/about/Globe", () => ({
 
 import Home from "@/app/page";
 import About from "@/app/about/page";
+import ProjectPage, { generateStaticParams } from "@/app/projects/[slug]/page";
 
 describe("Home page", () => {
   it("has exactly one h1", () => {
@@ -47,11 +49,15 @@ describe("About page", () => {
     expect(within(list).getAllByRole("listitem")).toHaveLength(TIMELINE.length);
   });
 
-  it("marks every draft entry as a draft", () => {
+  it("links to the résumé, which exists", () => {
     render(<About />);
-    const list = screen.getByRole("list", { name: "Timeline" });
-    const drafts = within(list).queryAllByText("draft");
-    expect(drafts).toHaveLength(TIMELINE.filter((e) => e.isDraft).length);
+    const href = screen.getByRole("link", { name: /View résumé/ }).getAttribute("href")!;
+    expect(existsSync(`public${href}`)).toBe(true);
+  });
+
+  it("shows no draft labels", () => {
+    render(<About />);
+    expect(screen.queryByText("draft")).not.toBeInTheDocument();
   });
 
   it("never skips a heading level", () => {
@@ -68,5 +74,23 @@ describe("About page", () => {
     render(<About />);
     expect(screen.getByTestId("globe")).toBeInTheDocument();
     expect(screen.getByText("India · open to remote")).toBeInTheDocument();
+  });
+});
+
+describe("Project pages", () => {
+  it("has one page per project", () => {
+    expect(generateStaticParams()).toEqual(PROJECTS.map((p) => ({ slug: p.slug })));
+  });
+
+  it.each(PROJECTS)("tells the story of $title", async (project) => {
+    render(await ProjectPage({ params: Promise.resolve({ slug: project.slug }) }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(project.title);
+    for (const d of project.caseStudy.decisions) {
+      expect(screen.getByRole("heading", { level: 3, name: d.title })).toBeInTheDocument();
+    }
+    expect(screen.getByRole("link", { name: "Live site" })).toHaveAttribute("href", project.liveUrl);
+    const code = screen.queryByRole("link", { name: "View code" });
+    if (project.repoUrl) expect(code).toHaveAttribute("href", project.repoUrl);
+    else expect(code).toBeNull();
   });
 });

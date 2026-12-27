@@ -7,8 +7,33 @@ import {
   TIMELINE,
 } from "@/content/site";
 
-// Every skill listed in today's two bento lists (bento.tsx), one entry each.
-const TODAY_SKILLS = [
+describe("PROJECTS", () => {
+  it("leads with CiteVault, each project with its live site and image", () => {
+    expect(PROJECTS.map((p) => [p.slug, p.liveUrl, p.image, p.imageFit])).toEqual([
+      ["citevault", "https://cite-vault.vercel.app", "/CV.png", "cover"],
+      ["docbook", "https://docbook-frontend-bkvm.onrender.com", "/DOC.png", "contain"],
+      ["printmycase", "https://print-my-case.vercel.app/", "/PMC.png", "cover"],
+    ]);
+  });
+
+  it("tells each project's story: a problem, a solution and at least three decisions", () => {
+    for (const { caseStudy: c } of PROJECTS) {
+      expect(c.problem).not.toBe("");
+      expect(c.solution).not.toBe("");
+      expect(c.decisions.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("gives every project at least one tag and an https live link", () => {
+    for (const p of PROJECTS) {
+      expect(p.tags.length).toBeGreaterThan(0);
+      expect(p.liveUrl.startsWith("https://")).toBe(true);
+    }
+  });
+});
+
+// Every technical skill, one entry each.
+const TECH_SKILLS = [
   "HTML/CSS/JS",
   "TypeScript",
   "React",
@@ -20,6 +45,13 @@ const TODAY_SKILLS = [
   "Aceternity",
   "shadcn/ui",
   "Flowbite",
+  "Node.js",
+  "Express",
+  "Fastify",
+  "RAG",
+  "GitHub Actions",
+  "Vercel",
+  "Vitest",
   "MongoDB",
   "PostgreSQL",
   "MySQL",
@@ -40,29 +72,6 @@ const TODAY_SKILLS = [
   "Zapier",
 ];
 
-describe("PROJECTS", () => {
-  it("lists the three current projects with their live sites and images", () => {
-    expect(PROJECTS.map((p) => p.slug)).toEqual(["printmycase", "docbook", "citevault"]);
-    expect(PROJECTS.map((p) => p.liveUrl)).toEqual([
-      "https://print-my-case.vercel.app/",
-      "https://docbook-frontend-bkvm.onrender.com",
-      "https://cite-vault.vercel.app",
-    ]);
-    expect(PROJECTS.map((p) => [p.image, p.imageFit])).toEqual([
-      ["/PMC.png", "cover"],
-      ["/DOC.png", "contain"],
-      ["/CV.png", "cover"],
-    ]);
-  });
-
-  it("gives every project at least one tag and an https live link", () => {
-    for (const p of PROJECTS) {
-      expect(p.tags.length).toBeGreaterThan(0);
-      expect(p.liveUrl.startsWith("https://")).toBe(true);
-    }
-  });
-});
-
 describe("SKILL_GROUPS", () => {
   it("has exactly the frontend, backend, infra and soft-skills groups", () => {
     expect(SKILL_GROUPS.map((g) => g.id)).toEqual([
@@ -73,10 +82,10 @@ describe("SKILL_GROUPS", () => {
     ]);
   });
 
-  it("puts every skill from today's lists in exactly one technical group", () => {
+  it("puts every technical skill in exactly one technical group", () => {
     const all = SKILL_GROUPS.filter((g) => g.id !== "soft").flatMap((g) => g.skills);
     expect(new Set(all).size).toBe(all.length);
-    expect([...all].sort()).toEqual([...TODAY_SKILLS].sort());
+    expect([...all].sort()).toEqual([...TECH_SKILLS].sort());
   });
 
   it("lists 10 to 12 soft skills, none repeated anywhere", () => {
@@ -91,7 +100,7 @@ describe("SKILL_GROUPS", () => {
 describe("SOCIAL_LINKS", () => {
   it("links the mail icon to a mailto address, not GitHub", () => {
     const mail = SOCIAL_LINKS.find((l) => l.icon === "mail");
-    expect(mail?.href).toBe("mailto:sumitsabarwal7@gmail.com");
+    expect(mail?.href).toBe("mailto:sumitsabarwal5@gmail.com");
   });
 
   it("has no link to flowbite.com", () => {
@@ -114,10 +123,11 @@ describe("NAV_ITEMS", () => {
 });
 
 describe("TIMELINE", () => {
-  it("never leaves a draft entry empty", () => {
+  it("gives every entry a year and a body", () => {
     expect(TIMELINE.length).toBeGreaterThan(0);
-    for (const e of TIMELINE.filter((e) => e.isDraft)) {
-      expect(e.body.trim().length).toBeGreaterThan(0);
+    for (const e of TIMELINE) {
+      expect(e.period).toMatch(/^\d{4}/);
+      expect(e.body.trim()).not.toBe("");
     }
   });
 });

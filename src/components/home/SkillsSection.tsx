@@ -32,7 +32,7 @@ export function SkillsSection() {
                   <GroupIcon size={22} stroke={1.75} aria-hidden="true" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="flex items-baseline justify-between gap-3">
+                  <span className="flex flex-wrap items-baseline justify-between gap-x-3">
                     <h3 id={`skills-${group.id}`} className="font-display text-xl font-bold uppercase tracking-tight text-ink">
                       {group.label}
                     </h3>

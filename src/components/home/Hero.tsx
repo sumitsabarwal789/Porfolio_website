@@ -27,7 +27,7 @@ import { PANELS, isBackFacing, stripsOf, veilOf, type Panel } from "./orbit";
  */
 
 /** Seconds for one full turn of the ring. */
-const RING_SECONDS = 46;
+const RING_SECONDS = 90;
 /** The scene is drawn at 1440px wide and scaled to fit: full size from this width up. */
 const SCENE_FULL_WIDTH = 1100;
 const SCENE_MIN_SCALE = 0.42;
@@ -215,6 +215,7 @@ export function Hero() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Button href="#projects" variant="primary" size="lg" label="View projects" />
           <Button href="/contact" variant="secondary" size="lg" label="Hire me" />
+          <Button href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" variant="secondary" size="lg" label="Résumé" />
         </div>
       </div>
 
@@ -232,7 +233,7 @@ export function Hero() {
           <div className="orbit-world">
             <div className="orbit-depth">
               <Image
-                src="/avatar.webp"
+                src="/avatar-mono.webp"
                 alt=""
                 width={436}
                 height={917}

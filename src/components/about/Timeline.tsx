@@ -29,13 +29,8 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
             className="absolute -left-8 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full border border-pulse chrome-metal shadow-glow"
             aria-hidden="true"
           />
-          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-hud text-signal">
+          <p className="font-mono text-xs uppercase tracking-hud text-signal">
             {entry.period}
-            {entry.isDraft && (
-              <span className="rounded-full border border-line px-2 py-0.5 normal-case tracking-normal text-ink-muted">
-                draft
-              </span>
-            )}
           </p>
           <h2 className="mt-2 font-display text-xl font-bold uppercase tracking-tight text-ink">{entry.title}</h2>
           <p className="mt-1 max-w-prose text-ink-muted">{entry.body}</p>

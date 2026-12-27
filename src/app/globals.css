@@ -799,24 +799,31 @@ a.astryx-button[data-variant="secondary"] {
   }
   .folio-links {
     display: flex;
-    gap: 0.5em;
+    flex-wrap: wrap;
+    gap: 0.4em;
   }
   .folio-link {
     display: inline-flex;
     align-items: center;
     gap: 0.35em;
-    padding: 0.45em 0.9em;
+    padding: 0.45em 0.75em;
     border-radius: 9999px;
-    background: var(--c-paper-ink);
-    color: var(--c-paper);
+    border: 1px solid var(--c-paper-ink);
+    color: var(--c-paper-ink);
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.78em;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
+    white-space: nowrap;
     transition: color var(--dur-fast), background var(--dur-fast);
   }
+  .folio-link--main,
   .folio-link:hover {
-    color: color-mix(in srgb, var(--c-paper) 70%, var(--c-paper-ink));
+    background: var(--c-paper-ink);
+    color: var(--c-paper);
+  }
+  .folio-link--main:hover {
+    background: color-mix(in srgb, var(--c-paper-ink) 80%, var(--c-paper));
   }
   .folio-link:focus-visible {
     outline: 2px solid var(--c-paper-ink);

@@ -33,8 +33,8 @@ describe("Hero", () => {
     const shots = new Set(
       Array.from(container.querySelectorAll<HTMLElement>(".orbit-face--tile"), (el) => el.dataset.src)
     );
-    expect(shots.size).toBe(2);
-    for (const src of shots) expect(src).toMatch(/PMC|DOC/);
+    expect(shots.size).toBe(3);
+    for (const src of shots) expect(src).toMatch(/PMC|DOC|CV/);
   });
 
   it("stands the cut-out avatar at the ring's centre", () => {
@@ -42,7 +42,7 @@ describe("Hero", () => {
     const { container } = render(<Hero />);
     const avatar = container.querySelector<HTMLImageElement>(".orbit-depth img.orbit-avatar");
     expect(avatar).not.toBeNull();
-    expect(avatar!.getAttribute("src")).toContain("avatar.webp");
+    expect(avatar!.getAttribute("src")).toContain("avatar-mono.webp");
     // decorative: the heading already names the person
     expect(avatar).toHaveAttribute("alt", "");
   });
@@ -92,7 +92,7 @@ describe("Hero", () => {
     const scene = container.querySelector(".orbit-scene");
     expect(scene).toHaveTextContent("Available for work");
     expect(scene).toHaveTextContent("3 projects live");
-    expect(scene).toHaveTextContent("PrintMyCase, DocBook & CiteVault");
+    expect(scene).toHaveTextContent("CiteVault, DocBook & PrintMyCase");
   });
 
   it("opens the intro as a dialog with focus on Skip", () => {
@@ -113,6 +113,7 @@ describe("Hero", () => {
     render(<Hero />);
     expect(screen.getByRole("link", { name: /View projects/ })).toHaveAttribute("href", "#projects");
     expect(screen.getByRole("link", { name: /Hire me/ })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: /Résumé/ })).toHaveAttribute("href", "/Sumit-Singh-Resume.pdf");
   });
 
   it("plays the intro on a first visit with full motion", () => {

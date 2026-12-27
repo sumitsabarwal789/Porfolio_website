@@ -86,6 +86,7 @@ describe("ProjectsFolder prints", () => {
     imageFit: "cover",
     tags: ["React", "Docker"],
     liveUrl: "https://x.example",
+    caseStudy: { problem: "p", solution: "s", decisions: [] },
   };
 
   beforeEach(() => {

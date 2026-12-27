@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { IconArrowUpRight, IconBrandGithub } from "@tabler/icons-react";
+import Link from "next/link";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import type { Project } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -345,12 +345,19 @@ export function ProjectsFolder({ projects }: { projects: Project[] }) {
                     ))}
                   </ul>
                   <span className="folio-links">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      aria-label={`${project.title} case study`}
+                      className="folio-link folio-link--main"
+                    >
+                      Case study
+                    </Link>
                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="folio-link">
-                      Live site <IconArrowUpRight size={12} aria-hidden="true" />
+                      Live site
                     </a>
                     {project.repoUrl && (
                       <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="folio-link">
-                        <IconBrandGithub size={12} aria-hidden="true" /> Code
+                        Code
                       </a>
                     )}
                   </span>

@@ -30,10 +30,10 @@ export type Panel = {
 
 export const PANELS: Panel[] = [
   { angle: -18.1, arc: 33.5, y: -34.3, height: 84.2, kind: "card", index: 0 },
-  { angle: -4.9, arc: 29.2, y: 102, height: 74.5, kind: "card", index: 1 },
+  { angle: -4.9, arc: 29.2, y: 152, height: 74.5, kind: "card", index: 1 },
   { angle: 47.3, arc: 38.9, y: 43.6, height: 74.1, kind: "card", index: 2 },
   { angle: -41.5, arc: 29.6, y: 86.4, height: 89.7, kind: "tile", index: 0 },
-  { angle: 44.3, arc: 29, y: 157.6, height: 75.6, kind: "tile", index: 1 },
+  { angle: 44.3, arc: 29, y: 157.6, height: 75.6, kind: "tile", index: 2 },
   { angle: -103.8, arc: 24, y: -30, height: 92, kind: "card", index: 3 },
   { angle: 112.6, arc: 20.8, y: -22, height: 90, kind: "dark" },
   { angle: -105.2, arc: 21, y: 90.9, height: 73, kind: "tile", index: 1 },
@@ -88,13 +88,13 @@ export function isBackFacing(panelAngle: number, spin: number): boolean {
  * and the line its chin and beard reach down to, measured from the ring's
  * centre. A panel whose top edge is above that line passes the face.
  */
-export const HEAD = { halfWidth: 80, chinLine: 45 } as const;
+export const HEAD = { halfWidth: 80, chinLine: 95 } as const;
 /**
  * How see-through a panel goes over the face: a card or screenshot to a faint
  * glass, a plain or gradient panel (no content to keep) all the way out; and
  * over how many px it fades.
  */
-export const VEIL = { min: 0.16, minPlain: 0, fade: 55 } as const;
+export const VEIL = { min: 0.05, minPlain: 0, fade: 55 } as const;
 
 /**
  * How opaque a panel is drawn once the ring has turned by spin: 1, except

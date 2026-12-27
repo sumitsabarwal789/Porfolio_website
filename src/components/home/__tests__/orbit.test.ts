@@ -28,7 +28,7 @@ describe("orbit ring geometry", () => {
   it("points every card and tile at content that exists", () => {
     for (const p of PANELS) {
       if (p.kind === "card") expect(p.index).toBeLessThan(6);
-      if (p.kind === "tile") expect(p.index).toBeLessThan(2);
+      if (p.kind === "tile") expect(p.index).toBeLessThan(3);
     }
   });
 });

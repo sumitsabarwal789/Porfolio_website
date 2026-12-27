@@ -84,8 +84,15 @@ describe("Footer", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute(
       "href",
-      "mailto:sumitsabarwal7@gmail.com"
+      "mailto:sumitsabarwal5@gmail.com"
     );
+  });
+
+  it("opens the résumé in a new tab", () => {
+    render(<Footer />);
+    const resume = screen.getByRole("link", { name: "Résumé" });
+    expect(resume).toHaveAttribute("href", "/Sumit-Singh-Resume.pdf");
+    expect(resume).toHaveAttribute("target", "_blank");
   });
 
   it("has no link to the joke page or flowbite", () => {

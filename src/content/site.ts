@@ -9,6 +9,15 @@ export type Project = {
   tags: string[];
   liveUrl: string;
   repoUrl?: string;
+  caseStudy: CaseStudy;
+};
+
+/** The project's own page. Every claim here is checked against the project's code. */
+export type CaseStudy = {
+  problem: string;
+  solution: string;
+  /** The parts that took engineering, each with what was done about it. */
+  decisions: { title: string; body: string }[];
 };
 
 export type SkillGroupId = "frontend" | "backend" | "infra" | "soft";
@@ -24,14 +33,12 @@ export type TimelineEntry = {
   period: string;
   title: string;
   body: string;
-  /** Drafted from existing site copy; Sumit replaces it with his real history. */
-  isDraft: boolean;
 };
 
 export type SocialLink = {
   label: string;
   href: string;
-  icon: "github" | "instagram" | "mail";
+  icon: "github" | "instagram" | "mail" | "resume";
 };
 
 export type NavItem = { label: string; href: string };
@@ -40,35 +47,17 @@ export const PROFILE = {
   name: "Sumit Singh",
   role: "Software Engineer",
   tagline:
-    "I build fast, scalable web apps end to end — from the interface people touch to the systems behind it.",
+    "I build full-stack TypeScript apps, most recently a document assistant that shows you where every answer came from.",
   location: "India · open to remote",
   isAvailable: true,
-  email: "sumitsabarwal7@gmail.com",
+  email: "sumitsabarwal5@gmail.com",
+  /** The public copy: it leaves out the phone number. */
+  resumeUrl: "/Sumit-Singh-Resume.pdf",
   about:
-    "A passionate software engineer with expertise in modern web development. I build scalable applications with JavaScript, TypeScript and React, and back ends on the MERN stack and Next.js.",
+    "I'm a full-stack developer working mostly in TypeScript, React and Node.js. I've built a document assistant that cites its sources, a doctor-consultation app with live video calls, and a custom phone-case shop with card checkout.",
 } as const;
 
 export const PROJECTS: Project[] = [
-  {
-    slug: "printmycase",
-    title: "PrintMyCase",
-    summary:
-      "Capture your favourite memories on a one-of-one phone case. Upload a photo, design the case and order it — protecting your memories, not just your phone.",
-    image: "/PMC.png",
-    imageFit: "cover",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-    liveUrl: "https://print-my-case.vercel.app/",
-  },
-  {
-    slug: "docbook",
-    title: "DocBook",
-    summary:
-      "Busy? No problem. Online doctor consultations that make healthcare easier to reach — book, meet and follow up without the waiting room.",
-    image: "/DOC.png",
-    imageFit: "contain",
-    tags: ["React", "Node.js", "MongoDB", "Docker"],
-    liveUrl: "https://docbook-frontend-bkvm.onrender.com",
-  },
   {
     slug: "citevault",
     title: "CiteVault",
@@ -76,8 +65,106 @@ export const PROJECTS: Project[] = [
       "Upload a document, ask questions and get answers that cite the passages they come from.",
     image: "/CV.png",
     imageFit: "cover",
-    tags: ["Next.js", "TypeScript", "Fastify", "PostgreSQL"],
+    tags: ["RAG", "Next.js", "TypeScript", "Fastify", "PostgreSQL"],
     liveUrl: "https://cite-vault.vercel.app",
+    repoUrl: "https://github.com/sumitsabarwal789/CiteVault",
+    caseStudy: {
+      problem:
+        "AI answers about a document are hard to trust when you can't see where they came from. Checking one means searching the whole file yourself.",
+      solution:
+        "A retrieval-augmented generation (RAG) app. You upload a PDF, text or Markdown file and ask questions about it. Answers stream in with a page number beside them. Click it and the original PDF opens at that page with the passage highlighted.",
+      decisions: [
+        {
+          title: "Search that catches both meaning and exact words",
+          body: "Vector search misses names and codes; keyword search misses rephrasing. Each question runs both in Postgres (pgvector and full-text search) and merges the rankings with Reciprocal Rank Fusion.",
+        },
+        {
+          title: "It says no when it doesn't know",
+          body: "If the search finds nothing relevant, the app declines to answer without calling the model. That avoids made-up answers and wasted tokens.",
+        },
+        {
+          title: "One user can't reach another's documents",
+          body: "Every data-access helper needs a tenant scope that only the auth plugin can create, and filters by user. Someone else's document returns a 404.",
+        },
+        {
+          title: "Uploads that survive failures",
+          body: "A background worker extracts, splits and embeds each file, then saves it in one transaction. Temporary errors retry with backoff; files that can never be parsed fail straight away.",
+        },
+        {
+          title: "Costs are capped",
+          body: "Each user has daily token limits. The app reserves an estimate before calling a model and corrects it to the real usage afterwards.",
+        },
+        {
+          title: "Answers are tested, not just the code",
+          body: "An evaluation runner scores answer accuracy, refusals and citations against a small question set. Linting, type checks and tests run in CI.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "docbook",
+    title: "DocBook",
+    summary:
+      "Find a doctor, pay for a slot and have the consultation over live video, with chat and shared notes.",
+    image: "/DOC.png",
+    imageFit: "contain",
+    tags: ["React", "Node.js", "MongoDB", "WebRTC"],
+    liveUrl: "https://docbook-frontend-bkvm.onrender.com",
+    caseStudy: {
+      problem:
+        "Seeing a doctor often means travelling and waiting for a conversation that could have happened from home.",
+      solution:
+        "Patients search for a doctor, book a hospital visit or an online slot, and pay. Online consultations happen in the browser over video, with chat and notes from the doctor.",
+      decisions: [
+        {
+          title: "Video calls between browsers",
+          body: "Calls run peer to peer over WebRTC, with Socket.IO connecting the two sides. A TURN relay can be configured for people behind strict firewalls.",
+        },
+        {
+          title: "Only the right two people get in",
+          body: "A room opens from the patient's own paid booking, on its date and within its time slot. For doctors registered on DocBook, only the one who was booked can join.",
+        },
+        {
+          title: "Dropped connections recover",
+          body: "When a tab reconnects after a network drop, it replaces its old connection and gets the chat history back, so nobody is locked out of their own call.",
+        },
+        {
+          title: "The browser never sets the price",
+          body: "The client says which doctor and which kind of visit; the server looks up the fee. Razorpay's payment signature is checked before a booking is saved.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "printmycase",
+    title: "PrintMyCase",
+    summary:
+      "Upload a photo, position it on a phone case and order it, with card payment and order tracking.",
+    image: "/PMC.png",
+    imageFit: "cover",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Stripe"],
+    liveUrl: "https://print-my-case.vercel.app/",
+    repoUrl: "https://github.com/sumitsabarwal789/PrintMyCase",
+    caseStudy: {
+      problem:
+        "Ordering a custom case is a leap of faith if you can't see how your photo will sit on the phone.",
+      solution:
+        "Customers drag and resize their photo on a preview of their phone, choose the material and finish, and pay by card. A dashboard lets the shop update each order's status.",
+      decisions: [
+        {
+          title: "The preview becomes the print file",
+          body: "The photo's position on the preview is redrawn onto a canvas cropped to the case, then uploaded, so the saved image matches what the customer arranged.",
+        },
+        {
+          title: "Payments are handled once",
+          body: "Only webhooks signed by Stripe are accepted. Stripe can send the same event again, so an order already marked as paid is skipped, with no duplicate address or second email.",
+        },
+        {
+          title: "Prices are worked out on the server",
+          body: "The checkout price comes from the saved configuration, never from the browser, and checkout attempts are limited per account.",
+        },
+      ],
+    },
   },
 ];
 
@@ -103,8 +190,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "backend",
     label: "Backend",
-    summary: "APIs, data and real-time systems.",
+    summary: "APIs, data, AI and real-time systems.",
     skills: [
+      "Node.js",
+      "Express",
+      "Fastify",
+      "RAG",
       "MongoDB",
       "PostgreSQL",
       "MySQL",
@@ -127,6 +218,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Docker",
       "Kubernetes",
       "CI/CD",
+      "GitHub Actions",
+      "Vercel",
+      "Vitest",
       "Cloudflare Workers",
       "Monorepo/Turborepo",
       "Zapier",
@@ -153,30 +247,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
+/** Years are when each project's repository was started. */
 export const TIMELINE: TimelineEntry[] = [
   {
-    period: "The start",
-    title: "Fell for the web",
-    body: "Started with HTML, CSS and JavaScript, then React — and kept going because shipping something people can use never gets old.",
-    isDraft: true,
+    period: "2023",
+    title: "First projects",
+    body: "Learned by building: page clones in Tailwind CSS, then small apps in React.",
   },
   {
-    period: "Going full stack",
-    title: "MERN and Next.js",
-    body: "Moved to TypeScript and full-stack work: Node and MongoDB, PostgreSQL, Next.js, and validation with Zod.",
-    isDraft: true,
+    period: "2024",
+    title: "Full-stack apps",
+    body: "Built PrintMyCase, a phone-case shop on Next.js and PostgreSQL, and started DocBook, a doctor-consultation app on MongoDB, Express, React and Node.js.",
   },
   {
-    period: "Shipping products",
-    title: "PrintMyCase and DocBook",
-    body: "Built and deployed a custom phone-case store and an online doctor-consultation platform.",
-    isDraft: true,
-  },
-  {
-    period: "Now",
-    title: "Systems that scale",
-    body: "Working with Docker, Kubernetes, Redis, Kafka and CI/CD — and open to remote roles anywhere in the world.",
-    isDraft: true,
+    period: "2026",
+    title: "Reliability and AI",
+    body: "Built CiteVault, a document assistant that cites its sources, and went back over PrintMyCase and DocBook to redesign them and tighten their security.",
   },
 ];
 
@@ -195,6 +281,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "Email",
     href: `mailto:${PROFILE.email}`,
     icon: "mail",
+  },
+  {
+    label: "Résumé",
+    href: PROFILE.resumeUrl,
+    icon: "resume",
   },
 ];
 
