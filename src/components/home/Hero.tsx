@@ -41,6 +41,9 @@ const STACK: { icon: Icon; title: string; note: string }[] = [
   { icon: IconBolt, title: "Redis", note: "Fast by default." },
 ];
 
+/** "A, B & C" */
+const PROJECT_TITLES = PROJECTS.map((p) => p.title).join(", ").replace(/, ([^,]*)$/, " & $1");
+
 /** Screenshot tiles are painted as backgrounds, so ask next/image for its optimised URLs. */
 const SHOTS = PROJECTS.map((p) => getImageProps({ src: p.image, alt: "", width: 384, height: 216 }).props.src);
 
@@ -288,7 +291,7 @@ export function Hero() {
                 <span className="text-lg font-medium leading-tight tracking-tight text-ink">
                   {PROJECTS.length} projects live
                 </span>
-                <span className="text-sm text-ink-muted">{PROJECTS.map((p) => p.title).join(" & ")}</span>
+                <span className="text-sm text-ink-muted">{PROJECT_TITLES}</span>
               </span>
             </span>
           </div>

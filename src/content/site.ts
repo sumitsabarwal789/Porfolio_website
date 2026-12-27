@@ -69,6 +69,16 @@ export const PROJECTS: Project[] = [
     tags: ["React", "Node.js", "MongoDB", "Docker"],
     liveUrl: "https://docbook-frontend-bkvm.onrender.com",
   },
+  {
+    slug: "citevault",
+    title: "CiteVault",
+    summary:
+      "Upload a document, ask questions and get answers that cite the passages they come from.",
+    image: "/CV.png",
+    imageFit: "cover",
+    tags: ["Next.js", "TypeScript", "Fastify", "PostgreSQL"],
+    liveUrl: "https://cite-vault.vercel.app",
+  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [

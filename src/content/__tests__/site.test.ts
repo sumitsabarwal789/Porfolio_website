@@ -41,15 +41,17 @@ const TODAY_SKILLS = [
 ];
 
 describe("PROJECTS", () => {
-  it("lists the two current projects with their live sites and images", () => {
-    expect(PROJECTS.map((p) => p.slug)).toEqual(["printmycase", "docbook"]);
+  it("lists the three current projects with their live sites and images", () => {
+    expect(PROJECTS.map((p) => p.slug)).toEqual(["printmycase", "docbook", "citevault"]);
     expect(PROJECTS.map((p) => p.liveUrl)).toEqual([
       "https://print-my-case.vercel.app/",
       "https://docbook-frontend-bkvm.onrender.com",
+      "https://cite-vault.vercel.app",
     ]);
     expect(PROJECTS.map((p) => [p.image, p.imageFit])).toEqual([
       ["/PMC.png", "cover"],
       ["/DOC.png", "contain"],
+      ["/CV.png", "cover"],
     ]);
   });
 

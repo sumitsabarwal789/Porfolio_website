@@ -91,8 +91,8 @@ describe("Hero", () => {
     const { container } = render(<Hero />);
     const scene = container.querySelector(".orbit-scene");
     expect(scene).toHaveTextContent("Available for work");
-    expect(scene).toHaveTextContent("2 projects live");
-    expect(scene).toHaveTextContent("PrintMyCase & DocBook");
+    expect(scene).toHaveTextContent("3 projects live");
+    expect(scene).toHaveTextContent("PrintMyCase, DocBook & CiteVault");
   });
 
   it("opens the intro as a dialog with focus on Skip", () => {
