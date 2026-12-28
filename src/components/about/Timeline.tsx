@@ -13,7 +13,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
   return (
     <ol aria-label="Timeline" className="relative flex flex-col gap-10 border-l border-line pl-8">
       <span
-        className="absolute -left-px top-0 h-full w-px bg-gradient-to-b from-signal via-pulse to-transparent shadow-glow"
+        className="absolute -left-px top-0 h-full w-px bg-gradient-to-b from-accent via-pulse to-transparent shadow-glow"
         aria-hidden="true"
       />
       {entries.map((entry, i) => (
@@ -29,7 +29,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
             className="absolute -left-8 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full border border-pulse chrome-metal shadow-glow"
             aria-hidden="true"
           />
-          <p className="font-mono text-xs uppercase tracking-hud text-signal">
+          <p className="font-mono text-xs uppercase tracking-hud text-accent">
             {entry.period}
           </p>
           <h2 className="mt-2 font-display text-xl font-bold uppercase tracking-tight text-ink">{entry.title}</h2>

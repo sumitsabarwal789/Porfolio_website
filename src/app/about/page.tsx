@@ -13,7 +13,7 @@ export default function About() {
   return (
     <div className="section-container pt-32 pb-24">
       <header className="section-title-gap flex flex-col gap-3">
-        <p className="font-mono text-xs uppercase tracking-hud text-signal">{"// "}About</p>
+        <p className="font-mono text-xs uppercase tracking-hud text-accent">{"// "}About</p>
         <h1 className="chrome-text font-display text-5xl font-bold uppercase leading-none tracking-tight text-ink md:text-6xl lg:text-7xl">
           About
         </h1>

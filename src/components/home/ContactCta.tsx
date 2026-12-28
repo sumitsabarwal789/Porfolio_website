@@ -280,14 +280,14 @@ export function ContactCta() {
         <span className="pointer-events-none absolute inset-0 hud-grid opacity-20" aria-hidden="true" />
 
         <span className="relative flex flex-col items-start gap-5">
-          <p className="font-mono text-xs uppercase tracking-hud text-signal">03 / Contact</p>
+          <p className="font-mono text-xs uppercase tracking-hud text-accent">03 / Contact</p>
           <h2
             id="contact-cta-title"
             className="font-display text-4xl font-bold uppercase leading-none tracking-tight text-ink md:text-5xl"
           >
             <span className="chrome-text">Got an idea?</span>{" "}
             <span className="block text-ink-muted">
-              Let&apos;s build it together<span className="text-signal">.</span>
+              Let&apos;s build it together<span className="text-accent">.</span>
             </span>
           </h2>
           <p className="max-w-md text-lg text-ink-muted">
@@ -296,7 +296,7 @@ export function ContactCta() {
           </p>
           <span className="flex flex-wrap items-center gap-4">
             <Button href="/contact" variant="primary" size="lg" label="Get in touch" />
-            <span className="font-mono text-xs text-ink-muted">{PROFILE.location}</span>
+            <span className="font-mono text-sm text-ink-muted">{PROFILE.location}</span>
           </span>
         </span>
 

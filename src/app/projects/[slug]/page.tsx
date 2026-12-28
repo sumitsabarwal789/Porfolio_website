@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="section-container pt-32 pb-24">
       <header className="section-title-gap flex flex-col items-start gap-5">
-        <p className="font-mono text-xs uppercase tracking-hud text-signal">{"// "}Case study</p>
+        <p className="font-mono text-xs uppercase tracking-hud text-accent">{"// "}Case study</p>
         <h1 className="chrome-text font-display text-4xl font-bold uppercase leading-none tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl">
           {project.title}
         </h1>
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
         <h2 className={sectionTitle}>Engineering decisions</h2>
         <div className="section-grid md:grid-cols-2">
           {decisions.map((d) => (
-            <GlassPanel key={d.title} className="flex flex-col gap-2 p-6">
+            <GlassPanel key={d.title} className="lively reveal flex flex-col gap-2 p-6">
               <h3 className="font-display text-lg font-semibold tracking-tight text-ink">{d.title}</h3>
               <p className="text-ink-muted">{d.body}</p>
             </GlassPanel>

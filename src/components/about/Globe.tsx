@@ -51,7 +51,7 @@ export function Globe({ className }: { className?: string }) {
       mapSamples: 16000,
       mapBrightness: isDark ? 4 : 6,
       baseColor: isDark ? [0.25, 0.27, 0.33] : [1, 1, 1],
-      markerColor: tokenRgb("--c-signal", [1, 1, 1], canvas),
+      markerColor: tokenRgb("--c-accent", [1, 1, 1], canvas),
       glowColor: isDark ? tokenRgb("--c-pulse", [0.45, 0.45, 0.45], canvas) : [0.9, 0.9, 0.9],
       markers: [{ location: HOME, size: 0.08 }],
       onRender: (state) => {

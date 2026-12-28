@@ -39,7 +39,7 @@ export function IntroOverlay({ name, onDone }: IntroOverlayProps) {
       aria-label="Intro"
       className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 bg-void"
     >
-      <p className="font-mono text-xs uppercase tracking-hud text-signal">
+      <p className="font-mono text-xs uppercase tracking-hud text-accent">
         Initialising
       </p>
       <p
@@ -58,13 +58,13 @@ export function IntroOverlay({ name, onDone }: IntroOverlayProps) {
             {ch === " " ? "\u00a0" : ch}
           </motion.span>
         ))}
-        <span className="ml-1 inline-block h-[0.9em] w-[0.08em] animate-pulse bg-signal align-middle" aria-hidden="true" />
+        <span className="ml-1 inline-block h-[0.9em] w-[0.08em] animate-pulse bg-accent align-middle" aria-hidden="true" />
       </p>
       <button
         ref={skipRef}
         type="button"
         onClick={onDone}
-        className="absolute bottom-8 right-8 font-mono text-xs uppercase tracking-hud text-ink-muted transition-colors duration-fast hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+        className="absolute bottom-8 right-8 font-mono text-xs uppercase tracking-hud text-ink-muted transition-colors duration-fast hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
       >
         Skip intro
       </button>

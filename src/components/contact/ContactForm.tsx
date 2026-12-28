@@ -116,7 +116,7 @@ export function ContactForm() {
         </span>
         <a
           href={`mailto:${PROFILE.email}`}
-          className="normal-case tracking-normal text-ink-muted transition-colors duration-fast hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+          className="normal-case tracking-normal text-ink-muted transition-colors duration-fast hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
           {PROFILE.email}
         </a>

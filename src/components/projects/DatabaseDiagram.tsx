@@ -66,7 +66,7 @@ function End({ x, y, angle, isMany }: { x: number; y: number; angle: number; isM
     <path
       d={isMany ? "M0 -8L14 0L0 8" : "M10 -7V7"}
       transform={`translate(${x} ${y}) rotate(${angle})`}
-      className="fill-none stroke-ink"
+      className="fill-none stroke-accent"
       strokeWidth={1.5}
     />
   );
@@ -114,11 +114,12 @@ export function DatabaseDiagram({ title, database }: { title: string; database: 
           })}
         </g>
       ))}
-      {database.links.map((link) => {
+      {database.links.map((link, i) => {
         const { d, from, to } = route(link, placed);
         return (
           <g key={`${link.from}-${link.to}`}>
-            <path d={d} className="fill-none stroke-ink" strokeWidth={1.5} strokeDasharray={link.isLoose ? "5 5" : undefined} />
+            <path d={d} className="fill-none stroke-accent" strokeWidth={1.5} strokeOpacity={0.65} strokeDasharray={link.isLoose ? "5 5" : undefined} />
+            <path d={d} pathLength={1} className="flow-line" style={{ animationDelay: `${i * 0.7}s` }} />
             <End {...from} isMany={false} />
             <End {...to} isMany={link.isMany} />
           </g>

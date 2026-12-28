@@ -18,6 +18,7 @@ const config: Config = {
           muted: "var(--c-ink-muted)",
         },
         signal: "var(--c-signal)",
+        accent: "var(--c-accent)",
         pulse: "var(--c-pulse)",
         // status lights (values per mode in globals.css)
         status: {

@@ -25,10 +25,10 @@ export function SkillsSection() {
               key={group.id}
               as="article"
               aria-labelledby={`skills-${group.id}`}
-              className="flex flex-col gap-5 p-6 transition-shadow duration-base ease-out-expo hover:shadow-glow"
+              className="flex flex-col gap-5 p-6 lively reveal"
             >
               <header className="flex items-start gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl chrome-metal">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border matte-chip text-accent">
                   <GroupIcon size={22} stroke={1.75} aria-hidden="true" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -36,7 +36,7 @@ export function SkillsSection() {
                     <h3 id={`skills-${group.id}`} className="font-display text-xl font-bold uppercase tracking-tight text-ink">
                       {group.label}
                     </h3>
-                    <span className="shrink-0 font-mono text-xs text-ink-muted">
+                    <span className="shrink-0 font-mono text-sm text-ink-muted">
                       {group.skills.length} skills
                     </span>
                   </span>
@@ -48,7 +48,7 @@ export function SkillsSection() {
                 {group.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-full chrome-chip border px-3 py-1.5 font-mono text-sm text-ink transition-colors duration-fast hover:text-signal"
+                    className="rounded-full matte-chip border px-3 py-1.5 font-mono text-sm text-ink lively hover:text-accent"
                   >
                     {skill}
                   </li>

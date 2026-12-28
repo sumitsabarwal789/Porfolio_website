@@ -23,7 +23,7 @@ export const portfolioTheme = defineTheme({
     "--color-background-card": ["rgb(11 13 16 / 0.03)", "rgb(214 226 238 / 0.05)"],
     "--color-background-popover": ["#ffffff", "#14171a"],
     "--color-text-primary": ["#0b0d10", "#f2f5f8"],
-    "--color-text-secondary": ["#4d5661", "#a2abb6"],
+    "--color-text-secondary": ["#3d4650", "#bac3cd"],
     "--color-border": ["rgb(11 13 16 / 0.12)", "rgb(214 226 238 / 0.12)"],
     "--color-border-control": ["rgb(11 13 16 / 0.22)", "rgb(214 226 238 / 0.22)"],
   },
@@ -42,11 +42,11 @@ export const portfolioTheme = defineTheme({
         transition: "background-position var(--dur-slow) var(--ease-out), box-shadow var(--dur-base) var(--ease-out)",
         ":hover": { backgroundPosition: "-20% 0, 0 0", boxShadow: "0 0 0 1px #76818d, var(--glow-signal)" },
       },
-      // Secondary ones are the same shape in dark steel.
+      // Secondary ones are the same shape in flat dark grey.
       "variant:secondary": {
-        backgroundImage: "var(--chrome-chip)",
+        background: "var(--matte-chip)",
         color: "#f2f5f8",
-        boxShadow: "var(--chrome-bevel), 0 0 0 1px #56616d",
+        boxShadow: "0 0 0 1px var(--matte-line)",
       },
     },
   },

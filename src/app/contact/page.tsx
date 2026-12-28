@@ -21,7 +21,7 @@ export default function Contact() {
         <div className="flex w-full max-w-md flex-col gap-10">
           <header className="flex flex-col items-start gap-5">
             <p className="font-mono text-xs uppercase tracking-hud text-ink-muted">
-              <span className="text-signal">{"// "}Contact</span> · {PROFILE.location}
+              <span className="text-accent">{"// "}Contact</span> · {PROFILE.location}
             </p>
             <h1 className="font-display text-6xl font-bold uppercase leading-none tracking-tight text-ink md:text-7xl">
               <span className="chrome-text">

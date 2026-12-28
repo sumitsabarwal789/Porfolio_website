@@ -184,7 +184,7 @@ export const portfolioTheme = {
     "--color-overlay-hover": "light-dark(#0000000D, #ffffff0D)",
     "--color-overlay-pressed": "light-dark(#0000001A, #ffffff1A)",
     "--color-text-primary": "light-dark(#0b0d10, #f2f5f8)",
-    "--color-text-secondary": "light-dark(#4d5661, #a2abb6)",
+    "--color-text-secondary": "light-dark(#3d4650, #bac3cd)",
     "--color-text-disabled": "light-dark(#919191, #525252)",
     "--color-text-accent": "light-dark(#0b0d10, #eef3f8)",
     "--color-on-dark": "#ffffff",
@@ -425,9 +425,9 @@ export const portfolioTheme = {
         }
       },
       "variant:secondary": {
-        "backgroundImage": "var(--chrome-chip)",
+        "background": "var(--matte-chip)",
         "color": "#f2f5f8",
-        "boxShadow": "var(--chrome-bevel), 0 0 0 1px #56616d"
+        "boxShadow": "0 0 0 1px var(--matte-line)"
       }
     },
     "badge": {

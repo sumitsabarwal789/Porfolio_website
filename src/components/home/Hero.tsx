@@ -196,7 +196,7 @@ export function Hero() {
       <div className="orbit-grid pointer-events-none absolute inset-0 hud-grid opacity-30" aria-hidden="true" />
 
       <div className="orbit-rise section-container relative z-10 flex flex-col items-center gap-6 pt-24 text-center md:pt-28">
-        <p className="font-mono text-xs uppercase tracking-hud text-signal">
+        <p className="font-mono text-xs uppercase tracking-hud text-accent">
           {"// "}
           {PROFILE.role}
         </p>
@@ -208,7 +208,7 @@ export function Hero() {
         >
           <span className="chrome-text chrome-glint block">{PROFILE.name}</span>{" "}
           <span className="block text-ink-muted">
-            builds for the web<span className="text-signal">.</span>
+            builds for the web<span className="text-accent">.</span>
           </span>
         </h1>
         <p className="max-w-xl text-base text-ink-muted md:text-lg">{PROFILE.tagline}</p>
@@ -269,7 +269,7 @@ export function Hero() {
               </span>
               <span className="flex flex-col gap-2">
                 <span className="text-base font-bold uppercase leading-tight tracking-tight text-ink">Available for work</span>
-                <span className="font-mono text-xs text-ink-muted">{PROFILE.location}</span>
+                <span className="font-mono text-sm text-ink-muted">{PROFILE.location}</span>
               </span>
             </span>
           </div>
@@ -292,7 +292,7 @@ export function Hero() {
                 <span className="text-base font-bold uppercase leading-tight tracking-tight text-ink">
                   {PROJECTS.length} projects live
                 </span>
-                <span className="font-mono text-xs text-ink-muted">{PROJECT_TITLES}</span>
+                <span className="font-mono text-sm text-ink-muted">{PROJECT_TITLES}</span>
               </span>
             </span>
           </div>
@@ -309,7 +309,7 @@ export function Hero() {
               </text>
             </svg>
             <svg className="orbit-star" viewBox="-15 -15 30 30">
-              <path className="fill-signal" d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" />
+              <path className="fill-accent" d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" />
             </svg>
           </div>
         </div>

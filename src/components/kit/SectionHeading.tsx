@@ -10,7 +10,7 @@ type SectionHeadingProps = {
 export function SectionHeading({ id, eyebrow, title }: SectionHeadingProps) {
   return (
     <header className="section-title-gap flex flex-col items-center gap-3 text-center">
-      <p className="font-mono text-xs uppercase tracking-hud text-signal">
+      <p className="font-mono text-xs uppercase tracking-hud text-accent">
         {eyebrow}
       </p>
       <h2
