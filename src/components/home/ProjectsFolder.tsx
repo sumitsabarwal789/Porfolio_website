@@ -111,7 +111,7 @@ export function ProjectsFolder({ projects }: { projects: Project[] }) {
     root.dataset.compact = lay.compact ? "true" : "false";
     root.style.setProperty("--folio-t", px(Math.max(11, Math.min(19, lay.fw * 0.031))));
     root.style.setProperty("--folio-s", px(Math.max(7, Math.min(10.5, lay.fw * 0.0165))));
-    root.style.setProperty("--folio-c", px(Math.max(10, Math.min(14, lay.pw * 0.053))));
+    root.style.setProperty("--folio-c", px(Math.max(10, Math.min(16, lay.pw * 0.053))));
     root.style.setProperty("--folio-m", Math.max(6, Math.round(lay.pw * 0.045)) + "px");
     shell.style.width = px(lay.fw);
     shell.style.height = px(lay.fh);

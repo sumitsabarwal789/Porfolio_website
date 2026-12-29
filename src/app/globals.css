@@ -686,6 +686,15 @@ a.astryx-button[data-variant="secondary"] {
     isolation: isolate;
     color: var(--c-ink);
   }
+  /* laptops and up: wider than the section's container and taller, so the prints are easy to read */
+  @media (min-width: 64rem) {
+    .folio-root {
+      left: 50%;
+      width: min(100vw - 2rem, 96rem);
+      height: clamp(600px, 86svh, 860px);
+      translate: -50% 0;
+    }
+  }
   .folio-root:not([data-ready]) .folio-rig {
     visibility: hidden;
   }
