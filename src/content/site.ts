@@ -1,4 +1,4 @@
-import { CITEVAULT_DB, DOCBOOK_DB, PRINTMYCASE_DB, type DatabaseStory } from "./databases";
+import { AUDITLENS_DB, CITEVAULT_DB, DOCBOOK_DB, PRINTMYCASE_DB, type DatabaseStory } from "./databases";
 
 // All site copy and links live here; every section reads from this module.
 
@@ -50,14 +50,14 @@ export const PROFILE = {
   name: "Sumit Singh",
   role: "Software Engineer",
   tagline:
-    "I build full-stack TypeScript apps, most recently a document assistant that shows you where every answer came from.",
+    "I build full-stack TypeScript apps, including a document assistant that shows you where every answer came from.",
   location: "India · open to remote",
   isAvailable: true,
   email: "sumitsabarwal5@gmail.com",
   /** The public copy: it leaves out the phone number. */
   resumeUrl: "/Sumit-Singh-Resume.pdf",
   about:
-    "I'm a full-stack developer working mostly in TypeScript, React and Node.js. I've built a document assistant that cites its sources, a doctor-consultation app with live video calls, and a custom phone-case shop with card checkout.",
+    "I'm a full-stack developer working mostly in TypeScript, React and Node.js. I've built a document assistant that cites its sources, a web page checker that says what to fix first, a doctor-consultation app with live video calls, and a custom phone-case shop with card checkout.",
 } as const;
 
 export const PROJECTS: Project[] = [
@@ -101,6 +101,46 @@ export const PROJECTS: Project[] = [
         {
           title: "Answers are tested, not just the code",
           body: "An evaluation runner scores answer accuracy, refusals and citations against a small question set. Linting, type checks and tests run in CI.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "auditlens",
+    title: "AuditLens",
+    summary:
+      "See what to fix first on any web page: one report on its speed, accessibility, SEO and broken links.",
+    image: "/AL.png",
+    imageFit: "cover",
+    tags: ["MCP", "TypeScript", "React", "Node.js", "SQLite"],
+    liveUrl: "https://auditlens-production-b4a55ae6.up.railway.app",
+    repoUrl: "https://github.com/sumitsabarwal789/AuditLens",
+    caseStudy: {
+      database: AUDITLENS_DB,
+      problem:
+        "Testing a web page means running several tools, and each returns its own long list. You still have to work out which problem to fix first.",
+      solution:
+        "One audit runs four checks and puts every problem in a single list, most important first. You can start it from the website without an account, or run it on your own computer and ask an AI app to do it through the Model Context Protocol (MCP). Audit the page again to see what was fixed and what is new.",
+      decisions: [
+        {
+          title: "Slow audits don't block anyone",
+          body: "An audit usually takes one to two minutes. The server saves the job and answers at once, and a separate worker runs it. The website and the AI tools both read progress and results from the same database.",
+        },
+        {
+          title: "Pages can't reach private networks",
+          body: "Opening any address a visitor types is risky. Chrome's traffic goes through a small proxy that refuses private addresses, so a page's scripts, images and redirects can't reach them either.",
+        },
+        {
+          title: "Speed scores that hold steadier",
+          body: "One Lighthouse run can be unusually fast or slow. The speed check runs three times, one after another, and keeps the run with the middle score.",
+        },
+        {
+          title: "One failed check doesn't lose the rest",
+          body: "Each check is saved as soon as it finishes. If one fails, the report still shows the others, and an audit only counts as failed when nothing worked.",
+        },
+        {
+          title: "Open to guests, within limits",
+          body: "Visitors can run audits without signing up, and keep them if they create an account later. Limits per person, per network address and per day keep the running costs down.",
         },
       ],
     },
@@ -269,7 +309,7 @@ export const TIMELINE: TimelineEntry[] = [
   {
     period: "2026",
     title: "Reliability and AI",
-    body: "Built CiteVault, a document assistant that cites its sources, and went back over PrintMyCase and DocBook to redesign them and tighten their security.",
+    body: "Built CiteVault, a document assistant that cites its sources, and AuditLens, a web page checker that also works from AI apps. Went back over PrintMyCase and DocBook to redesign them and tighten their security.",
   },
 ];
 

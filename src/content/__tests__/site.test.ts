@@ -11,6 +11,7 @@ describe("PROJECTS", () => {
   it("leads with CiteVault, each project with its live site and image", () => {
     expect(PROJECTS.map((p) => [p.slug, p.liveUrl, p.image, p.imageFit])).toEqual([
       ["citevault", "https://cite-vault.vercel.app", "/CV.png", "cover"],
+      ["auditlens", "https://auditlens-production-b4a55ae6.up.railway.app", "/AL.png", "cover"],
       ["docbook", "https://docbook-frontend-bkvm.onrender.com", "/DOC.png", "contain"],
       ["printmycase", "https://print-my-case.vercel.app/", "/PMC.png", "cover"],
     ]);

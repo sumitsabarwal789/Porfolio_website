@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   // makes the link-preview image's address absolute
   metadataBase: new URL("https://my-porfolio-website-lilac-five.vercel.app"),
   title: "Sumit Singh — Software Engineer",
-  description: "Full-stack TypeScript developer. See CiteVault, DocBook and PrintMyCase, and how they were built.",
+  description: "Full-stack TypeScript developer. See CiteVault, AuditLens, DocBook and PrintMyCase, and how they were built.",
   openGraph: { type: "website", siteName: "Sumit Singh" },
   twitter: { card: "summary_large_image" },
   icons: {

@@ -33,8 +33,8 @@ describe("Hero", () => {
     const shots = new Set(
       Array.from(container.querySelectorAll<HTMLElement>(".orbit-face--tile"), (el) => el.dataset.src)
     );
-    expect(shots.size).toBe(3);
-    for (const src of shots) expect(src).toMatch(/PMC|DOC|CV/);
+    expect(shots.size).toBe(4);
+    for (const src of shots) expect(src).toMatch(/PMC|DOC|AL|CV/);
   });
 
   it("stands the cut-out avatar at the ring's centre", () => {
@@ -91,8 +91,8 @@ describe("Hero", () => {
     const { container } = render(<Hero />);
     const scene = container.querySelector(".orbit-scene");
     expect(scene).toHaveTextContent("Available for work");
-    expect(scene).toHaveTextContent("3 projects live");
-    expect(scene).toHaveTextContent("CiteVault, DocBook & PrintMyCase");
+    expect(scene).toHaveTextContent("4 projects live");
+    expect(scene).toHaveTextContent("CiteVault, AuditLens, DocBook & PrintMyCase");
   });
 
   it("opens the intro as a dialog with focus on Skip", () => {

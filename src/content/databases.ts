@@ -62,6 +62,42 @@ export const CITEVAULT_DB: DatabaseStory = {
   ],
 };
 
+/** Taken from src/db/schema.sql in the AuditLens repo. */
+export const AUDITLENS_DB: DatabaseStory = {
+  engine: "SQLite",
+  intro:
+    "The audit sits in the middle. It belongs to a page, and to whoever started it. Each audit has one result per check, and each check has the issues it found.",
+  tables: [
+    { name: "users", col: 0, row: 0, fields: [["id", "integer"], ["email", "text, unique"], ["password_hash", "text"], ["created_at", "text"]] },
+    { name: "sites", col: 1, row: 0, fields: [["id", "integer"], ["url", "text, unique"], ["created_at", "text"]] },
+    { name: "checks", col: 2, row: 0, fields: [["id", "integer"], ["audit_id", "text"], ["type", "text"], ["status", "text"], ["score", "0 to 100"], ["error", "text"]] },
+    { name: "sessions", col: 0, row: 1, fields: [["token_hash", "text"], ["user_id", "integer"], ["expires_at", "text"]] },
+    { name: "audits", col: 1, row: 1, fields: [["id", "text"], ["site_id", "integer"], ["owner_id", "integer, optional"], ["status", "text"], ["progress", "0 to 100"], ["finished_at", "text"]] },
+    { name: "issues", col: 2, row: 1, fields: [["id", "integer"], ["check_id", "integer"], ["title", "text"], ["severity", "text"], ["how_to_fix", "text"], ["priority", "integer"]] },
+  ],
+  links: [
+    { from: "users.id", to: "sessions.user_id", isMany: true },
+    { from: "users.id", to: "audits.owner_id", isMany: true },
+    { from: "sites.id", to: "audits.site_id", isMany: true },
+    { from: "audits.id", to: "checks.audit_id", isMany: true },
+    { from: "checks.id", to: "issues.check_id", isMany: true },
+  ],
+  points: [
+    {
+      title: "The audits table is the queue",
+      body: "A new audit is saved as queued. The worker finds the oldest one and marks it as running in a single statement, so no audit is picked up twice.",
+    },
+    {
+      title: "Pages are stored once",
+      body: "Every audit of the same address points to the same site. That makes it easy to find the previous audit and show what changed.",
+    },
+    {
+      title: "Secrets are only stored as hashes",
+      body: "Passwords are salted and hashed with scrypt, and login tokens are hashed too. Reading the database is not enough to log in as someone.",
+    },
+  ],
+};
+
 /** Taken from db.js and models/ in the DocBook backend. */
 export const DOCBOOK_DB: DatabaseStory = {
   engine: "MongoDB + Mongoose",

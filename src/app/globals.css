@@ -532,9 +532,9 @@ a.astryx-button[data-variant="secondary"] {
   }
   .orbit-note--right {
     left: 1130px;
-    top: 145px;
+    top: 125px;
     width: 200px;
-    height: 185px;
+    height: 205px;
     rotate: 8deg;
   }
   .orbit-badge {

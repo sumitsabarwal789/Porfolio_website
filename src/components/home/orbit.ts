@@ -40,7 +40,7 @@ export const PANELS: Panel[] = [
   { angle: -127.3, arc: 16, y: 72.5, height: 78, kind: "glass" },
   { angle: 115.5, arc: 25, y: 120, height: 70, kind: "card", index: 4 },
   { angle: 150, arc: 22, y: -30, height: 92, kind: "card", index: 5 },
-  { angle: 178, arc: 26, y: 70, height: 84, kind: "tile", index: 0 },
+  { angle: 178, arc: 26, y: 70, height: 84, kind: "tile", index: 3 },
   { angle: -150, arc: 22, y: -25, height: 100, kind: "glass" },
   { angle: -175, arc: 18, y: 150, height: 50, kind: "glass" },
 ];
